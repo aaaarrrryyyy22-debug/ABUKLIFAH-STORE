@@ -1,0 +1,971 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b14">
+<meta name="description" content="ABUKLIFAH STORE - مكتبة ألعاب PS4">
+<title>ABUKLIFAH STORE | متجر ألعاب PS4</title>
+
+<style>
+:root {
+  --bg:#080b14;
+  --panel:#101625;
+  --panel2:#151e30;
+  --line:#263249;
+  --text:#f3f6ff;
+  --muted:#8996ad;
+  --blue:#3988ff;
+  --cyan:#21d4fd;
+  --green:#25d69a;
+  --red:#ff526b;
+  --radius:17px;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,Tahoma,sans-serif;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+
+.header{
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:rgba(8,11,20,.94);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+}
+.nav{
+  max-width:1250px;
+  margin:auto;
+  padding:15px 18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+}
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:19px;
+  font-weight:900;
+}
+.logo-icon{
+  width:39px;height:39px;
+  display:grid;place-items:center;
+  border-radius:12px;
+  background:linear-gradient(135deg,var(--blue),#6c48e8);
+  box-shadow:0 5px 25px #3988ff55;
+}
+.logo small{
+  display:block;
+  font-size:10px;
+  color:var(--cyan);
+  letter-spacing:2px;
+  margin-top:3px;
+}
+.nav-tag{
+  font-size:11px;
+  color:var(--green);
+  border:1px solid #25d69a55;
+  padding:7px 10px;
+  border-radius:30px;
+}
+
+.container{
+  width:min(1250px,94%);
+  margin:auto;
+}
+.hero{
+  margin:24px auto;
+  min-height:220px;
+  border:1px solid #29436a;
+  border-radius:24px;
+  padding:30px;
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 15% 20%,#2563eb55,transparent 40%),
+    linear-gradient(115deg,#111d36,#111426 65%,#241444);
+}
+.hero:after{
+  content:"PS4";
+  position:absolute;
+  left:20px;
+  top:20px;
+  font-size:100px;
+  font-weight:900;
+  color:#ffffff09;
+  transform:rotate(-12deg);
+}
+.hero-content{position:relative;z-index:1}
+.hero-label{
+  color:var(--cyan);
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:2px;
+}
+.hero h1{
+  font-size:clamp(27px,5vw,43px);
+  margin:14px 0 9px;
+}
+.hero p{
+  color:#bdc9df;
+  line-height:1.8;
+  max-width:570px;
+  font-size:14px;
+}
+.hero-stats{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:20px;
+}
+.stat{
+  background:#ffffff0d;
+  border:1px solid #ffffff18;
+  border-radius:10px;
+  padding:10px 15px;
+  font-size:12px;
+}
+.stat b{color:var(--cyan);margin-left:5px}
+
+.section-title{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin:28px 0 16px;
+}
+.section-title h2{font-size:19px;margin:0}
+.section-title span{font-size:12px;color:var(--muted)}
+
+.toolbar{
+  display:grid;
+  grid-template-columns:1fr 170px 150px;
+  gap:10px;
+  margin:20px 0;
+}
+.search-wrap{position:relative}
+.search-wrap input,.toolbar select{
+  width:100%;
+  height:46px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--panel);
+  color:var(--text);
+  padding:0 14px;
+  outline:none;
+}
+.search-wrap input:focus,.toolbar select:focus{
+  border-color:var(--blue);
+}
+.search-wrap input::placeholder{color:#77839a}
+
+.filters{
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  padding:3px 0 12px;
+  scrollbar-width:thin;
+}
+.filter-btn{
+  flex-shrink:0;
+  border:1px solid var(--line);
+  background:var(--panel);
+  color:#b8c4d8;
+  padding:9px 15px;
+  border-radius:30px;
+  font-size:12px;
+}
+.filter-btn.active{
+  background:var(--blue);
+  border-color:var(--blue);
+  color:white;
+}
+
+.results-line{
+  display:flex;
+  justify-content:space-between;
+  color:var(--muted);
+  font-size:12px;
+  margin:8px 0 14px;
+}
+
+.games-grid{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:15px;
+}
+.game-card{
+  min-width:0;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:15px;
+  overflow:hidden;
+  cursor:pointer;
+  transition:.2s;
+}
+.game-card:hover{
+  transform:translateY(-4px);
+  border-color:#3988ff99;
+  box-shadow:0 10px 30px #0005;
+}
+.cover{
+  width:100%;
+  aspect-ratio:3/4;
+  background:#1a2437;
+  overflow:hidden;
+  position:relative;
+}
+.cover img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  display:block;
+}
+.cover-placeholder{
+  width:100%;
+  height:100%;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  padding:12px;
+  background:linear-gradient(145deg,#182a49,#211a3c);
+  color:#a9c7ff;
+  font-size:14px;
+  font-weight:bold;
+}
+.card-info{padding:11px}
+.game-name{
+  font-size:13px;
+  font-weight:bold;
+  line-height:1.5;
+  min-height:39px;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+.game-category{
+  color:var(--muted);
+  font-size:10px;
+  margin:7px 0;
+}
+.card-meta{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:5px;
+  font-size:10px;
+  color:#bdc9dd;
+}
+.rating{color:#ffc85a}
+.card-open{
+  display:block;
+  width:100%;
+  margin-top:10px;
+  border:0;
+  border-radius:8px;
+  padding:9px;
+  background:#1b3763;
+  color:#dceaff;
+  font-size:11px;
+}
+.card-open:hover{background:var(--blue)}
+
+.empty{
+  text-align:center;
+  padding:45px 15px;
+  border:1px dashed var(--line);
+  border-radius:15px;
+  color:var(--muted);
+  grid-column:1/-1;
+}
+.loading{
+  text-align:center;
+  padding:50px 10px;
+  color:var(--cyan);
+}
+.error{
+  color:#ff8796;
+  line-height:1.8;
+}
+
+.footer{
+  border-top:1px solid var(--line);
+  margin-top:45px;
+  padding:25px 12px;
+  text-align:center;
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.9;
+}
+
+/* تفاصيل اللعبة */
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:50;
+  background:#000c;
+  overflow-y:auto;
+  padding:20px 12px;
+}
+.modal.show{display:block}
+.modal-box{
+  width:min(850px,100%);
+  margin:20px auto;
+  background:#0d1422;
+  border:1px solid var(--line);
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 20px 80px #0009;
+}
+.modal-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 18px;
+  border-bottom:1px solid var(--line);
+}
+.modal-head strong{font-size:14px}
+.close{
+  width:35px;height:35px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:var(--panel2);
+  color:white;
+  font-size:20px;
+}
+.detail-top{
+  display:grid;
+  grid-template-columns:190px 1fr;
+  gap:20px;
+  padding:20px;
+}
+.detail-cover{
+  width:100%;
+  aspect-ratio:3/4;
+  object-fit:contain;
+  background:#19243a;
+  border-radius:12px;
+}
+.detail-title{
+  font-size:24px;
+  margin:5px 0 12px;
+}
+.description{
+  color:#aab7cd;
+  line-height:1.9;
+  font-size:13px;
+  white-space:pre-line;
+}
+.info-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:9px;
+  margin-top:15px;
+}
+.info-item{
+  padding:10px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:10px;
+  min-width:0;
+}
+.info-item small{
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  margin-bottom:6px;
+}
+.info-item b{
+  font-size:12px;
+  overflow-wrap:anywhere;
+}
+
+.files-section{padding:0 20px 20px}
+.files-section h3{
+  font-size:15px;
+  margin:20px 0 12px;
+}
+.file-item{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:13px;
+  margin-bottom:9px;
+}
+.file-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.file-name{font-size:12px;font-weight:bold}
+.file-size{font-size:11px;color:var(--muted);margin-top:6px}
+.file-status{
+  font-size:10px;
+  color:var(--green);
+  margin-top:7px;
+}
+.download-btn{
+  display:inline-block;
+  background:linear-gradient(120deg,#2879ed,#5149dc);
+  color:white;
+  border-radius:9px;
+  padding:10px 13px;
+  font-size:11px;
+  white-space:nowrap;
+}
+.download-btn.disabled{
+  background:#273247;
+  color:#8794aa;
+  pointer-events:none;
+}
+.no-files{
+  color:var(--muted);
+  background:var(--panel);
+  border-radius:10px;
+  padding:13px;
+  font-size:12px;
+}
+.notice{
+  margin:15px 20px 20px;
+  border:1px solid #e8ad4050;
+  background:#e8ad4010;
+  border-radius:10px;
+  padding:12px;
+  color:#e9c783;
+  font-size:11px;
+  line-height:1.8;
+}
+
+@media(max-width:950px){
+  .games-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:650px){
+  .games-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+  .toolbar{grid-template-columns:1fr 1fr}
+  .search-wrap{grid-column:1/-1}
+  .hero{padding:23px 18px;min-height:205px}
+  .hero:after{font-size:75px}
+  .detail-top{grid-template-columns:110px 1fr;gap:13px;padding:13px}
+  .detail-title{font-size:17px}
+  .info-grid{grid-template-columns:repeat(2,1fr)}
+  .files-section{padding:0 13px 15px}
+  .notice{margin:12px 13px}
+}
+@media(max-width:360px){
+  .games-grid{gap:8px}
+  .card-info{padding:8px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+  <div class="nav">
+    <div class="logo">
+      <div class="logo-icon">🎮</div>
+      <div>
+        ABUKLIFAH STORE
+        <small>PLAYSTATION 4 LIBRARY</small>
+      </div>
+    </div>
+    <div class="nav-tag">PS4 LIBRARY</div>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-label">WELCOME TO YOUR GAME LIBRARY</div>
+      <h1>مكتبة ألعاب PlayStation 4</h1>
+      <p>
+        اكتشف الألعاب، تصفح التفاصيل، وشاهد معلومات الإصدارات
+        والتحديثات والإضافات في مكان واحد.
+      </p>
+      <div class="hero-stats">
+        <div class="stat"><b id="totalGames">0</b> لعبة</div>
+        <div class="stat"><b>PS4</b> المنصة</div>
+        <div class="stat"><b>AR</b> اللغة</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-title">
+    <h2>مكتبة الألعاب</h2>
+    <span>اختر لعبتك لعرض التفاصيل</span>
+  </div>
+
+  <div class="toolbar">
+    <div class="search-wrap">
+      <input id="searchInput" type="search"
+        placeholder="ابحث عن اسم اللعبة أو التصنيف أو Title ID...">
+    </div>
+
+    <select id="categorySelect">
+      <option value="">جميع التصنيفات</option>
+    </select>
+
+    <select id="sortSelect">
+      <option value="default">الترتيب الافتراضي</option>
+      <option value="name">الاسم: أ - ي</option>
+      <option value="rating">الأعلى تقييماً</option>
+    </select>
+  </div>
+
+  <div class="filters" id="filters">
+    <button class="filter-btn active" data-category="">الكل</button>
+  </div>
+
+  <div class="results-line">
+    <span id="resultsCount">جاري تحميل الألعاب...</span>
+    <span>ABUKLIFAH STORE</span>
+  </div>
+
+  <section class="games-grid" id="gamesGrid">
+    <div class="loading">جاري تحميل مكتبة الألعاب...</div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <strong>ABUKLIFAH STORE</strong><br>
+  مكتبة ألعاب PlayStation 4<br>
+  يتم عرض الملفات والروابط المتوفرة في قاعدة البيانات فقط.
+</footer>
+
+<!-- نافذة تفاصيل اللعبة -->
+<div class="modal" id="gameModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <strong>تفاصيل اللعبة</strong>
+      <button class="close" id="closeModal">×</button>
+    </div>
+
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+const DATA_URL = "./games.json";
+
+let games = [];
+let activeCategory = "";
+
+const grid = document.getElementById("gamesGrid");
+const searchInput = document.getElementById("searchInput");
+const categorySelect = document.getElementById("categorySelect");
+const sortSelect = document.getElementById("sortSelect");
+const modal = document.getElementById("gameModal");
+const modalContent = document.getElementById("modalContent");
+
+function safe(value, fallback = "غير متوفر") {
+  if (value === null || value === undefined || value === "") {
+    return fallback;
+  }
+  return String(value);
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+function safeURL(value) {
+  try {
+    const url = new URL(String(value), location.href);
+    if (url.protocol === "http:" || url.protocol === "https:") {
+      return url.href;
+    }
+  } catch(e) {}
+  return "";
+}
+
+function normalizeGame(item, index) {
+  if (Array.isArray(item)) {
+    return {
+      id:index,
+      name:item[0] || "لعبة بدون اسم",
+      category:item[1] || "غير محدد",
+      rating:null,
+      version:"",
+      title_id:"",
+      region:"",
+      size:"",
+      image:"",
+      description:"",
+      base_game:[],
+      updates:[],
+      dlc:[]
+    };
+  }
+
+  item = item || {};
+
+  return {
+    ...item,
+    id:index,
+    name:item.name || item.title || "لعبة بدون اسم",
+    category:item.category || "غير محدد",
+    rating:item.rating ?? null,
+    version:item.version || "",
+    title_id:item.title_id || item.titleId || "",
+    region:item.region || "",
+    size:item.size || "",
+    image:item.image || "",
+    description:item.description || "",
+    base_game:Array.isArray(item.base_game) ? item.base_game :
+      (item.base_game ? [item.base_game] : []),
+    updates:Array.isArray(item.updates) ? item.updates :
+      (item.updates ? [item.updates] : []),
+    dlc:Array.isArray(item.dlc) ? item.dlc :
+      (item.dlc ? [item.dlc] : [])
+  };
+}
+
+async function loadGames() {
+  try {
+    const response = await fetch(DATA_URL + "?v=" + Date.now());
+
+    if (!response.ok) {
+      throw new Error("تعذر الوصول إلى games.json");
+    }
+
+    const data = await response.json();
+
+    const list = Array.isArray(data) ? data : data.games;
+
+    if (!Array.isArray(list)) {
+      throw new Error("تنسيق games.json غير صحيح");
+    }
+
+    games = list.map(normalizeGame);
+
+    document.getElementById("totalGames").textContent = games.length;
+
+    buildCategories();
+    renderGames();
+
+  } catch(error) {
+    grid.innerHTML = `
+      <div class="empty error">
+        <h3>تعذر تحميل الألعاب</h3>
+        <p>${escapeHTML(error.message)}</p>
+        تأكد أن ملف games.json موجود بجانب index.html
+        وأن محتواه بصيغة JSON صحيحة.
+      </div>`;
+    document.getElementById("resultsCount").textContent =
+      "تعذر تحميل المكتبة";
+  }
+}
+
+function buildCategories() {
+  const categories = [...new Set(
+    games.map(g => g.category).filter(Boolean)
+  )];
+
+  categorySelect.innerHTML =
+    '<option value="">جميع التصنيفات</option>';
+
+  categories.forEach(category => {
+    const option = document.createElement("option");
+    option.value = category;
+    option.textContent = category;
+    categorySelect.appendChild(option);
+  });
+
+  const filters = document.getElementById("filters");
+  filters.innerHTML =
+    '<button class="filter-btn active" data-category="">الكل</button>';
+
+  categories.forEach(category => {
+    const button = document.createElement("button");
+    button.className = "filter-btn";
+    button.dataset.category = category;
+    button.textContent = category;
+    filters.appendChild(button);
+  });
+}
+
+function renderGames() {
+  const search = searchInput.value.trim().toLowerCase();
+  const selectedCategory = categorySelect.value || activeCategory;
+
+  let result = games.filter(game => {
+    const text = [
+      game.name,
+      game.category,
+      game.title_id,
+      game.region
+    ].join(" ").toLowerCase();
+
+    const matchesSearch = text.includes(search);
+    const matchesCategory =
+      !selectedCategory || game.category === selectedCategory;
+
+    return matchesSearch && matchesCategory;
+  });
+
+  if (sortSelect.value === "name") {
+    result.sort((a,b) => a.name.localeCompare(b.name,"ar"));
+  }
+
+  if (sortSelect.value === "rating") {
+    result.sort((a,b) =>
+      (Number(b.rating) || 0) - (Number(a.rating) || 0)
+    );
+  }
+
+  document.getElementById("resultsCount").textContent =
+    `عرض ${result.length} من ${games.length} لعبة`;
+
+  if (!result.length) {
+    grid.innerHTML = `
+      <div class="empty">
+        <h3>لا توجد ألعاب مطابقة</h3>
+        <p>جرّب تغيير البحث أو التصنيف.</p>
+      </div>`;
+    return;
+  }
+
+  grid.innerHTML = result.map(game => {
+    const image = safeURL(game.image);
+    const rating = Number(game.rating);
+    const ratingText = Number.isFinite(rating) && rating > 0
+      ? `★ ${escapeHTML(rating)}`
+      : "غير مقيم";
+
+    return `
+      <article class="game-card" data-id="${game.id}">
+        <div class="cover">
+          ${
+            image
+            ? `<img src="${escapeHTML(image)}"
+                 alt="${escapeHTML(game.name)}"
+                 loading="lazy"
+                 onerror="this.parentElement.innerHTML='<div class=cover-placeholder>🎮<br>${escapeHTML(game.name)}</div>'">`
+            : `<div class="cover-placeholder">
+                 🎮<br>${escapeHTML(game.name)}
+               </div>`
+          }
+        </div>
+
+        <div class="card-info">
+          <div class="game-name">${escapeHTML(game.name)}</div>
+          <div class="game-category">${escapeHTML(game.category)}</div>
+          <div class="card-meta">
+            <span class="rating">${ratingText}</span>
+            <span>${escapeHTML(safe(game.size,""))}</span>
+          </div>
+          <button class="card-open" type="button">
+            عرض التفاصيل
+          </button>
+        </div>
+      </article>`;
+  }).join("");
+
+  grid.querySelectorAll(".game-card").forEach(card => {
+    card.addEventListener("click", () => {
+      openGame(Number(card.dataset.id));
+    });
+  });
+}
+
+function fileList(title, files) {
+  let html = `<h3>${title}</h3>`;
+
+  if (!Array.isArray(files) || files.length === 0) {
+    return html + `<div class="no-files">لا توجد ملفات مسجلة حالياً.</div>`;
+  }
+
+  html += files.map((file,index) => {
+    if (typeof file === "string") {
+      file = {name:`ملف ${index+1}`,url:file};
+    }
+
+    file = file || {};
+
+    const url = safeURL(file.url || file.link);
+    const name = safe(file.name, `ملف ${index+1}`);
+    const size = safe(file.size);
+    const version = safe(file.version,"");
+    const status = safe(
+      file.status,
+      url ? "متوفر" : "الرابط غير متوفر"
+    );
+
+    return `
+      <div class="file-item">
+        <div class="file-row">
+          <div>
+            <div class="file-name">${escapeHTML(name)}</div>
+            <div class="file-size">
+              الحجم: ${escapeHTML(size)}
+              ${version ? " | الإصدار: " + escapeHTML(version) : ""}
+            </div>
+            <div class="file-status">${escapeHTML(status)}</div>
+          </div>
+
+          ${
+            url
+            ? `<a class="download-btn"
+                 href="${escapeHTML(url)}"
+                 target="_blank"
+                 rel="noopener noreferrer">
+                 فتح رابط الملف
+               </a>`
+            : `<span class="download-btn disabled">غير متوفر</span>`
+          }
+        </div>
+      </div>`;
+  }).join("");
+
+  return html;
+}
+
+function openGame(id) {
+  const game = games.find(g => g.id === id);
+  if (!game) return;
+
+  const image = safeURL(game.image);
+
+  const base = Array.isArray(game.base_game) ? game.base_game : [];
+  const updates = Array.isArray(game.updates) ? game.updates : [];
+  const dlc = Array.isArray(game.dlc) ? game.dlc : [];
+
+  modalContent.innerHTML = `
+    <div class="detail-top">
+      ${
+        image
+        ? `<img class="detail-cover"
+             src="${escapeHTML(image)}"
+             alt="${escapeHTML(game.name)}"
+             onerror="this.style.display='none'">`
+        : `<div class="detail-cover cover-placeholder">
+             🎮<br>${escapeHTML(game.name)}
+           </div>`
+      }
+
+      <div>
+        <div class="game-category">${escapeHTML(game.category)}</div>
+        <h2 class="detail-title">${escapeHTML(game.name)}</h2>
+
+        <div class="description">
+          ${escapeHTML(safe(game.description,"لا يوجد وصف متوفر حالياً."))}
+        </div>
+
+        <div class="info-grid">
+          <div class="info-item">
+            <small>التقييم</small>
+            <b>${game.rating !== null && game.rating !== ""
+              ? "★ " + escapeHTML(game.rating)
+              : "غير متوفر"}</b>
+          </div>
+          <div class="info-item">
+            <small>الإصدار</small>
+            <b>${escapeHTML(safe(game.version))}</b>
+          </div>
+          <div class="info-item">
+            <small>Title ID</small>
+            <b>${escapeHTML(safe(game.title_id))}</b>
+          </div>
+          <div class="info-item">
+            <small>المنطقة</small>
+            <b>${escapeHTML(safe(game.region))}</b>
+          </div>
+          <div class="info-item">
+            <small>الحجم</small>
+            <b>${escapeHTML(safe(game.size))}</b>
+          </div>
+          <div class="info-item">
+            <small>التصنيف</small>
+            <b>${escapeHTML(game.category)}</b>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="files-section">
+      ${fileList("ملفات اللعبة الأساسية BASE GAME",base)}
+      ${fileList("التحديثات UPDATE PKG",updates)}
+      ${fileList("الإضافات DLC",dlc)}
+    </div>
+
+    <div class="notice">
+      روابط الملفات تظهر عند توفرها في قاعدة البيانات.
+      فتح رابط الملف لا يعني أن التثبيت التلقائي على PS4 مدعوم.
+      استخدم الملفات التي تملك حق استخدامها فقط.
+    </div>
+  `;
+
+  modal.classList.add("show");
+  document.body.style.overflow = "hidden";
+}
+
+function closeModal() {
+  modal.classList.remove("show");
+  document.body.style.overflow = "";
+}
+
+searchInput.addEventListener("input", renderGames);
+categorySelect.addEventListener("change", () => {
+  activeCategory = categorySelect.value;
+  updateFilterButtons();
+  renderGames();
+});
+sortSelect.addEventListener("change", renderGames);
+
+document.getElementById("filters").addEventListener("click", event => {
+  const button = event.target.closest(".filter-btn");
+  if (!button) return;
+
+  activeCategory = button.dataset.category || "";
+  categorySelect.value = activeCategory;
+  updateFilterButtons();
+  renderGames();
+});
+
+function updateFilterButtons() {
+  document.querySelectorAll(".filter-btn").forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.dataset.category === activeCategory
+    );
+  });
+}
+
+document.getElementById("closeModal").addEventListener("click",closeModal);
+
+modal.addEventListener("click", event => {
+  if (event.target === modal) closeModal();
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeModal();
+});
+
+loadGames();
+</script>
+
+</body>
+</html>
