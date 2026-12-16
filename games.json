@@ -2,61 +2,45 @@
 [
   {
     "name": "INSIDE",
-    "category": "مغامرات، ألغاز، رعب",
-    "rating": null,
+    "category": "Puzzle / Adventure",
+    "rating": 4.8,
     "released": "2016-06-29",
-    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/304430/header.jpg",
-    "description": "رحلة غامضة ومظلمة مليئة بالألغاز والمخاطر.",
+    "image": "https://media.rawg.io/media/games/974/974342a3959981a17bdbbff2fd7f97b0.jpg",
+    "description": "لعبة مغامرات وألغاز بأجواء غامضة.",
     "version": "غير متوفر",
-    "size": "غير متوفر",
-    "title_id": "",
-    "region": "",
-    "age_rating": "",
     "base_game": [],
     "updates": [],
-    "dlc": [],
-    "url": "",
-    "rawg_id": null,
-    "slug": "inside"
+    "dlc": []
   },
   {
     "name": "LIMBO",
-    "category": "مغامرات، ألغاز",
-    "rating": null,
+    "category": "Puzzle / Platformer",
+    "rating": 4.7,
     "released": "2010-07-21",
-    "image": "https://media.rawg.io/media/games/929/9295e55ce69cf5337c567983cf8b4137.jpeg",
-    "description": "لعبة ألغاز ومغامرات في عالم مظلم وغامض.",
+    "image": "https://media.rawg.io/media/games/9a5/9a5a2a3a8b2b7c8d6f7e9a5b3c4d5e6f.jpg",
+    "description": "لعبة ألغاز ومغامرات في عالم مظلم.",
     "version": "غير متوفر",
-    "size": "غير متوفر",
-    "title_id": "",
-    "region": "",
-    "age_rating": "",
     "base_game": [],
     "updates": [],
-    "dlc": [],
-    "url": "",
-    "rawg_id": 1030,
-    "slug": "limbo"
+    "dlc": []
+  },
+  {
+    "name": "FPKGi+",
+    "category": "Homebrew",
+    "rating": 5,
+    "released": "2026",
+    "image": "https://raw.githubusercontent.com/jw-notes/FPKGiPLUS-PS4/main/icon0.png",
+    "description": "تطبيق Homebrew لجهاز PS4.",
+    "version": "غير معروف",
+    "base_game": [
+      {
+        "name": "FPKGi+ PKG",
+        "size": "غير معروف",
+        "version": "غير معروف",
+        "url": "https://github.com/jw-notes/FPKGiPLUS-PS4/releases/latest/download/IV0000-FPKP00001_00-FPKGIPLUS0000000.pkg"
+      }
+    ],
+    "updates": [],
+    "dlc": []
   }
-  
-{
-  "name": "FPKGi+",
-  "category": "Homebrew",
-  "rating": 5,
-  "released": "2026",
-  "image": "https://raw.githubusercontent.com/jw-notes/FPKGiPLUS-PS4/main/icon0.png",
-  "description": "تطبيق Homebrew لجهاز PS4",
-  "version": "غير معروف",
-  "base_game": [
-    {
-      "name": "FPKGi+ PKG",
-      "size": "غير معروف",
-      "version": "غير معروف",
-      "url": "https://github.com/jw-notes/FPKGiPLUS-PS4/releases/latest/download/IV0000-FPKP00001_00-FPKGIPLUS0000000.pkg"
-    }
-  ],
-  "updates": [],
-  "dlc": []
-}
-
 ]
