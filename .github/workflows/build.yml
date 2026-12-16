@@ -1,29 +1,23 @@
 
-name: PS4 Build Preparation
+name: PS4 Toolchain Check
 
 on:
   workflow_dispatch:
 
 jobs:
-  prepare:
+  check:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Install Tools
+      - name: Check PS4 Toolchain
         run: |
-          sudo apt-get update
-          sudo apt-get install -y cmake make g++
+          if [ -z "$OO_PS4_TOOLCHAIN" ]; then
+            echo "PS4 toolchain is not installed."
+            echo "A legitimate PS4 SDK/toolchain is required."
+            exit 1
+          fi
 
-      - name: Check Source
-        run: |
-          echo "Checking source files..."
-          test -f src/main.cpp
-          echo "Source files found"
-
-      - name: List Project
-        run: |
-          echo "Project structure:"
-          find . -maxdepth 3 -type f
+          echo "PS4 toolchain detected."
