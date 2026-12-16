@@ -38,4 +38,25 @@
     "rawg_id": 1030,
     "slug": "limbo"
   }
+  
+{
+  "name": "FPKGi+",
+  "category": "Homebrew",
+  "rating": 5,
+  "released": "2026",
+  "image": "https://raw.githubusercontent.com/jw-notes/FPKGiPLUS-PS4/main/icon0.png",
+  "description": "تطبيق Homebrew لجهاز PS4",
+  "version": "غير معروف",
+  "base_game": [
+    {
+      "name": "FPKGi+ PKG",
+      "size": "غير معروف",
+      "version": "غير معروف",
+      "url": "https://github.com/jw-notes/FPKGiPLUS-PS4/releases/latest/download/IV0000-FPKP00001_00-FPKGIPLUS0000000.pkg"
+    }
+  ],
+  "updates": [],
+  "dlc": []
+}
+
 ]
