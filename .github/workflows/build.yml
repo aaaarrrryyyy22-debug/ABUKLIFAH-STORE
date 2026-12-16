@@ -1,24 +1,29 @@
 
-name: PS4 Project Check
+name: PS4 Build Preparation
 
 on:
   workflow_dispatch:
 
 jobs:
-  check:
+  prepare:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Download Project
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Check Project Files
+      - name: Install Tools
         run: |
-          echo "Checking PS4 project..."
+          sudo apt-get update
+          sudo apt-get install -y cmake make g++
 
-          test -f Makefile
+      - name: Check Source
+        run: |
+          echo "Checking source files..."
           test -f src/main.cpp
+          echo "Source files found"
 
-          echo "Makefile found"
-          echo "main.cpp found"
-          echo "Project check completed successfully"
+      - name: List Project
+        run: |
+          echo "Project structure:"
+          find . -maxdepth 3 -type f
