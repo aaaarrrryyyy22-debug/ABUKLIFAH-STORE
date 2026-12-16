@@ -1,12 +1,16 @@
+
 name: Update PS4 Game Library
 
 on:
   workflow_dispatch:
   schedule:
-    - cron: "0 0 * * 1"
+    - cron: "0 2 * * 1"
+
+permissions:
+  contents: write
 
 jobs:
-  update-games:
+  update-library:
     runs-on: ubuntu-latest
 
     steps:
@@ -16,68 +20,81 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.11"
 
-      - name: Install requests
-        run: pip install requests
-
-      - name: Fetch RAWG games
+      - name: Fetch PS4 Games from RAWG
         env:
           RAWG_API_KEY: ${{ secrets.RAWG_API_KEY }}
         run: |
           python - <<'PY'
-          import json
           import os
-          import requests
+          import json
+          import urllib.request
+          import urllib.parse
 
           key = os.environ.get("RAWG_API_KEY")
           if not key:
-              raise SystemExit("RAWG_API_KEY secret is missing")
+              raise SystemExit("RAWG_API_KEY is missing")
+
+          old = {}
+          if os.path.exists("games.json"):
+              with open("games.json", encoding="utf-8") as f:
+                  data = json.load(f)
+                  if isinstance(data, list):
+                      old = {g.get("name", "").lower(): g for g in data}
 
           games = []
-          for page in range(1, 5):
-              url = "https://api.rawg.io/api/games"
-              params = {
+
+          for page in range(1, 6):
+              params = urllib.parse.urlencode({
                   "key": key,
-                  "platforms": 18,
+                  "platforms": "18",
                   "ordering": "-rating",
-                  "page_size": 50,
+                  "page_size": 40,
                   "page": page
-              }
-              response = requests.get(url, params=params, timeout=30)
-              response.raise_for_status()
+              })
+              url = "https://api.rawg.io/api/games?" + params
+              req = urllib.request.Request(
+                  url, headers={"User-Agent": "ABUKLIFAH-STORE"}
+              )
 
-              for item in response.json().get("results", []):
-                  games.append({
-                      "name": item.get("name", ""),
-                      "category": ", ".join(
-                          g["name"] for g in item.get("genres", [])
-                      ),
-                      "rating": item.get("rating"),
-                      "released": item.get("released"),
+              with urllib.request.urlopen(req, timeout=30) as response:
+                  result = json.loads(response.read().decode("utf-8"))
+
+              for item in result.get("results", []):
+                  name = item.get("name", "")
+                  previous = old.get(name.lower(), {})
+                  genres = item.get("genres") or []
+                  category = "، ".join(
+                      g.get("name", "") for g in genres
+                  ) or "غير محدد"
+
+                  game = {
+                      **previous,
+                      "name": name,
+                      "category": category,
+                      "rating": item.get("rating", 0),
+                      "released": item.get("released") or "غير متوفر",
                       "image": item.get("background_image") or "",
-                      "description": "",
-                      "version": "غير متوفر",
-                      "size": "غير متوفر",
-                      "title_id": "",
-                      "region": "",
-                      "age_rating": "",
-                      "base_game": [],
-                      "updates": [],
-                      "dlc": [],
-                      "url": ""
-                  })
+                      "description": previous.get("description", ""),
+                      "version": previous.get("version", "غير متوفر"),
+                      "size": previous.get("size", "غير متوفر"),
+                      "url": previous.get("url", ""),
+                      "rawg_id": item.get("id"),
+                      "slug": item.get("slug", "")
+                  }
+                  games.append(game)
 
-          with open("games.json", "w", encoding="utf-8") as file:
-              json.dump(games, file, ensure_ascii=False, indent=2)
+          with open("games.json", "w", encoding="utf-8") as f:
+              json.dump(games, f, ensure_ascii=False, indent=2)
 
-          print(f"Saved {len(games)} PS4 games")
+          print("Games updated:", len(games))
           PY
 
-      - name: Commit updated library
+      - name: Save Updated Library
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add games.json
-          git diff --cached --quiet || git commit -m "Update PS4 games from RAWG"
+          git diff --cached --quiet || git commit -m "Update PS4 game library"
           git push
