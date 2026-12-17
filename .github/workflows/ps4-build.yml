@@ -63,7 +63,8 @@ jobs:
             -isysroot "$OO_PS4_TOOLCHAIN" \
             -isystem "$OO_PS4_TOOLCHAIN/include" \
             -isystem "$OO_PS4_TOOLCHAIN/include/c++/v1" \
-            src/main.cpp -o build/main.o
+            src/main.cpp \
+            -o build/main.o
 
           test -s build/main.o
 
@@ -85,12 +86,18 @@ jobs:
 
           test -s build/app.elf
 
+      - name: Create Correct PS4 EBOOT
+        shell: bash
+        run: |
+          set -euo pipefail
+
           "$OO_PS4_TOOLCHAIN/bin/linux/create-fself" \
             -in=build/app.elf \
-            -out=build/eboot.bin \
-            --eboot "eboot.bin" \
+            --out=build/app.oelf \
+            --eboot "build/eboot.bin" \
             --paid 0x3800000000000011
 
+          test -s build/app.oelf
           test -s build/eboot.bin
 
       - name: Generate App Icon
