@@ -1,5 +1,5 @@
 
-name: Prepare PS4 Build Environment
+name: Validate PS4 Build
 
 on:
   workflow_dispatch:
@@ -8,53 +8,76 @@ permissions:
   contents: read
 
 jobs:
-  setup:
+  compile:
     runs-on: ubuntu-22.04
 
     steps:
       - name: Checkout Project
         uses: actions/checkout@v4
 
-      - name: Install Build Dependencies
+      - name: Install Dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y clang lld llvm curl tar
 
-      - name: Download OpenOrbis Toolchain
+      - name: Download OpenOrbis SDK
+        shell: bash
         run: |
+          set -euo pipefail
+
           mkdir -p "$RUNNER_TEMP/oosdk"
 
           curl -fL --retry 3 \
             https://github.com/OpenOrbis/OpenOrbis-PS4-Toolchain/releases/download/v0.5.4/toolchain-llvm-18.tar.gz \
             -o "$RUNNER_TEMP/oosdk.tar.gz"
 
+          echo "3c7cd5bb593ca74fa1c13fd59f3938dc0fc07985167f7275063019e63abe4526  $RUNNER_TEMP/oosdk.tar.gz" | sha256sum --check
+
           tar -xzf "$RUNNER_TEMP/oosdk.tar.gz" \
             -C "$RUNNER_TEMP/oosdk"
 
-      - name: Inspect OpenOrbis Files
+      - name: Locate SDK
+        shell: bash
         run: |
-          echo "Checking extracted SDK files..."
+          set -euo pipefail
 
-          find "$RUNNER_TEMP/oosdk" \
-            -maxdepth 7 -type f | sort | head -200
+          LINKER_SCRIPT="$(find "$RUNNER_TEMP/oosdk" -type f -name link.x -print -quit)"
+          test -n "$LINKER_SCRIPT"
 
-          echo "Searching for SDK tools..."
+          SDK_ROOT="$(dirname "$LINKER_SCRIPT")"
 
-          find "$RUNNER_TEMP/oosdk" -type f \( \
-            -name "link.x" -o \
-            -name "create-eboot" -o \
-            -name "create-fself" -o \
-            -name "clang" \
-          \) -print
+          test -d "$SDK_ROOT/include"
+          test -d "$SDK_ROOT/lib"
+          test -x "$SDK_ROOT/bin/linux/create-fself"
 
-          echo "SDK inspection completed."
+          echo "OO_PS4_TOOLCHAIN=$SDK_ROOT" >> "$GITHUB_ENV"
 
-      - name: Verify Download
+          echo "SDK found at: $SDK_ROOT"
+
+      - name: Compile PS4 Source
+        shell: bash
         run: |
-          test -n "$(find "$RUNNER_TEMP/oosdk" \
-            -type f -name "link.x" -print -quit)"
+          set -euo pipefail
 
-          echo "OpenOrbis linker script found."
-          clang --version
-          ld.lld --version
-          echo "Environment inspection successful."
+          mkdir -p build
+
+          clang++ \
+            --target=x86_64-pc-freebsd12-elf \
+            -fPIC \
+            -funwind-tables \
+            -c \
+            -isysroot "$OO_PS4_TOOLCHAIN" \
+            -isystem "$OO_PS4_TOOLCHAIN/include" \
+            -isystem "$OO_PS4_TOOLCHAIN/include/c++/v1" \
+            src/main.cpp \
+            -o build/main.o
+
+          test -s build/main.o
+          file build/main.o
+
+      - name: Upload Compile Result
+        uses: actions/upload-artifact@v4
+        with:
+          name: ps4-compile-test
+          path: build/main.o
+          if-no-files-found: error
