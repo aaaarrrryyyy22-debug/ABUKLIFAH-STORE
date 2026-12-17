@@ -152,28 +152,32 @@ jobs:
         run: |
           set -euo pipefail
 
+          cd build
+
           "$OO_PS4_TOOLCHAIN/bin/linux/create-gp4" \
-            -out build/ABUKLIFAH.gp4 \
+            -out ABUKLIFAH.gp4 \
             --content-id=IV0000-ABKL00001_00-ABUKLIFAHSTORE00 \
             --files "eboot.bin sce_sys/param.sfo sce_sys/icon0.png"
 
-          test -s build/ABUKLIFAH.gp4
+          test -s ABUKLIFAH.gp4
 
       - name: Build PKG
         shell: bash
         run: |
           set -euo pipefail
 
+          cd build
+
           "$OO_PS4_TOOLCHAIN/bin/linux/PkgTool.Core" \
-            pkg_build build/ABUKLIFAH.gp4 .
+            pkg_build ABUKLIFAH.gp4 .
 
-          find . -maxdepth 3 -type f -name "*.pkg" -print
+          find . -maxdepth 2 -type f -name "*.pkg" -print
 
-          test -n "$(find . -maxdepth 3 -type f -name '*.pkg' -print -quit)"
+          test -n "$(find . -maxdepth 2 -type f -name '*.pkg' -print -quit)"
 
       - name: Upload PS4 PKG
         uses: actions/upload-artifact@v4
         with:
           name: ABUKLIFAH-STORE-PS4-PKG
-          path: "**/*.pkg"
+          path: "build/*.pkg"
           if-no-files-found: error
