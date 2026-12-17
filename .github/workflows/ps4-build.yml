@@ -138,7 +138,7 @@ jobs:
           "$TOOL" sfo_setentry "$SFO" APP_VER --type Utf8 --maxsize 8 --value "1.00"
           "$TOOL" sfo_setentry "$SFO" ATTRIBUTE --type Integer --maxsize 4 --value 0
           "$TOOL" sfo_setentry "$SFO" CATEGORY --type Utf8 --maxsize 4 --value "gd"
-          "$TOOL" sfo_setentry "$SFO" CONTENT_ID --type Utf8 --maxsize 48 --value "IV0000-ABKL00001_00-ABUKLIFAHSTORE000"
+          "$TOOL" sfo_setentry "$SFO" CONTENT_ID --type Utf8 --maxsize 48 --value "IV0000-ABKL00001_00-ABUKLIFAHSTORE00"
           "$TOOL" sfo_setentry "$SFO" DOWNLOAD_DATA_SIZE --type Integer --maxsize 4 --value 0
           "$TOOL" sfo_setentry "$SFO" SYSTEM_VER --type Integer --maxsize 4 --value 0
           "$TOOL" sfo_setentry "$SFO" TITLE --type Utf8 --maxsize 128 --value "ABUKLIFAH STORE"
@@ -154,7 +154,7 @@ jobs:
 
           "$OO_PS4_TOOLCHAIN/bin/linux/create-gp4" \
             -out build/ABUKLIFAH.gp4 \
-            --content-id=IV0000-ABKL00001_00-ABUKLIFAHSTORE000 \
+            --content-id=IV0000-ABKL00001_00-ABUKLIFAHSTORE00 \
             --files "eboot.bin sce_sys/param.sfo sce_sys/icon0.png"
 
           test -s build/ABUKLIFAH.gp4
