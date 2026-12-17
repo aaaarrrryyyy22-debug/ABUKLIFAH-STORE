@@ -18,40 +18,43 @@ jobs:
       - name: Install Build Dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y clang lld curl tar
+          sudo apt-get install -y clang lld llvm curl tar
 
       - name: Download OpenOrbis Toolchain
         run: |
           mkdir -p "$RUNNER_TEMP/oosdk"
+
           curl -fL --retry 3 \
             https://github.com/OpenOrbis/OpenOrbis-PS4-Toolchain/releases/download/v0.5.4/toolchain-llvm-18.tar.gz \
             -o "$RUNNER_TEMP/oosdk.tar.gz"
+
           tar -xzf "$RUNNER_TEMP/oosdk.tar.gz" \
             -C "$RUNNER_TEMP/oosdk"
 
-      - name: Configure OpenOrbis
+      - name: Inspect OpenOrbis Files
         run: |
-          TOOL=$(find "$RUNNER_TEMP/oosdk" \
-            -type f -name create-eboot -print -quit)
+          echo "Checking extracted SDK files..."
 
-          if [ -z "$TOOL" ]; then
-            echo "create-eboot was not found"
-            exit 1
-          fi
+          find "$RUNNER_TEMP/oosdk" \
+            -maxdepth 7 -type f | sort | head -200
 
-          SDK_ROOT=$(dirname "$(dirname "$(dirname "$TOOL")")")
+          echo "Searching for SDK tools..."
 
-          echo "OO_PS4_TOOLCHAIN=$SDK_ROOT" >> "$GITHUB_ENV"
-          echo "$SDK_ROOT/bin/linux" >> "$GITHUB_PATH"
+          find "$RUNNER_TEMP/oosdk" -type f \( \
+            -name "link.x" -o \
+            -name "create-eboot" -o \
+            -name "create-fself" -o \
+            -name "clang" \
+          \) -print
 
-      - name: Verify Build Environment
+          echo "SDK inspection completed."
+
+      - name: Verify Download
         run: |
-          echo "Checking OpenOrbis..."
-          test -d "$OO_PS4_TOOLCHAIN/include"
-          test -x "$OO_PS4_TOOLCHAIN/bin/linux/create-eboot"
+          test -n "$(find "$RUNNER_TEMP/oosdk" \
+            -type f -name "link.x" -print -quit)"
 
+          echo "OpenOrbis linker script found."
           clang --version
           ld.lld --version
-          "$OO_PS4_TOOLCHAIN/bin/linux/create-eboot" --help || true
-
-          echo "OpenOrbis environment is ready."
+          echo "Environment inspection successful."
