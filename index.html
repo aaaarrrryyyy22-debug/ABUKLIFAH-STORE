@@ -480,9 +480,7 @@ function getControllerItems() {
     sortSelect,
     ...document.querySelectorAll("#filters .filter-btn"),
     ...grid.querySelectorAll(".game-card")
-  ].filter(element => {
-    return element && element.offsetParent !== null;
-  });
+  ].filter(element => element && element.offsetParent !== null);
 }
 
 function clearControllerHighlight() {
@@ -526,10 +524,11 @@ function moveControllerFocus(direction) {
   focusControllerItem(next);
 }
 
+/* تفعيل زر X */
 function activateControllerItem() {
   const items = getControllerItems();
   const active = document.activeElement;
-  let item = items.includes(active) ? active : items[controllerIndex];
+  const item = items.includes(active) ? active : items[controllerIndex];
 
   if (!item) return;
 
@@ -540,7 +539,16 @@ function activateControllerItem() {
 
   if (item === categorySelect || item === sortSelect) {
     item.focus();
-    item.click();
+
+    try {
+      if (typeof item.showPicker === "function") {
+        item.showPicker();
+      } else {
+        item.click();
+      }
+    } catch(error) {
+      item.click();
+    }
     return;
   }
 
@@ -645,6 +653,10 @@ document.addEventListener("keydown",event => {
 
   if (isTyping) return;
 
+  if (active === categorySelect || active === sortSelect) {
+    return;
+  }
+
   if (event.key === "ArrowRight" || event.key === "ArrowDown") {
     event.preventDefault();
     moveControllerFocus(1);
@@ -712,12 +724,18 @@ function gamepadControl() {
       if (justPressed(1)) closeModal();
 
     } else {
-      if (justPressed(12) || justPressed(14)) {
-        moveControllerFocus(-1);
-      }
+      const active = document.activeElement;
+      const selectIsActive =
+        active === categorySelect || active === sortSelect;
 
-      if (justPressed(13) || justPressed(15)) {
-        moveControllerFocus(1);
+      if (!selectIsActive) {
+        if (justPressed(12) || justPressed(14)) {
+          moveControllerFocus(-1);
+        }
+
+        if (justPressed(13) || justPressed(15)) {
+          moveControllerFocus(1);
+        }
       }
 
       if (justPressed(0)) {
