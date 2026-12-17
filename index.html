@@ -35,6 +35,25 @@ button,input,select{font:inherit}
 button{cursor:pointer}
 a{color:inherit;text-decoration:none}
 
+/* إبراز العنصر المحدد بيد التحكم */
+:focus-visible{
+  outline:3px solid var(--cyan)!important;
+  outline-offset:4px;
+  box-shadow:0 0 18px #21d4fd66;
+}
+.game-card.selected{
+  border:2px solid var(--cyan);
+  transform:translateY(-4px);
+  box-shadow:0 0 22px #21d4fd55;
+}
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible{
+  outline:3px solid var(--cyan);
+  outline-offset:3px;
+}
+
 .header{
   position:sticky;
   top:0;
@@ -80,7 +99,6 @@ a{color:inherit;text-decoration:none}
   padding:7px 10px;
   border-radius:30px;
 }
-
 .container{
   width:min(1250px,94%);
   margin:auto;
@@ -200,7 +218,6 @@ a{color:inherit;text-decoration:none}
   font-size:12px;
   margin:8px 0 14px;
 }
-
 .games-grid{
   display:grid;
   grid-template-columns:repeat(5,minmax(0,1fr));
@@ -296,10 +313,7 @@ a{color:inherit;text-decoration:none}
   padding:50px 10px;
   color:var(--cyan);
 }
-.error{
-  color:#ff8796;
-  line-height:1.8;
-}
+.error{color:#ff8796;line-height:1.8}
 
 .footer{
   border-top:1px solid var(--line);
@@ -311,7 +325,6 @@ a{color:inherit;text-decoration:none}
   line-height:1.9;
 }
 
-/* تفاصيل اللعبة */
 .modal{
   display:none;
   position:fixed;
@@ -360,10 +373,7 @@ a{color:inherit;text-decoration:none}
   background:#19243a;
   border-radius:12px;
 }
-.detail-title{
-  font-size:24px;
-  margin:5px 0 12px;
-}
+.detail-title{font-size:24px;margin:5px 0 12px}
 .description{
   color:#aab7cd;
   line-height:1.9;
@@ -393,12 +403,8 @@ a{color:inherit;text-decoration:none}
   font-size:12px;
   overflow-wrap:anywhere;
 }
-
 .files-section{padding:0 20px 20px}
-.files-section h3{
-  font-size:15px;
-  margin:20px 0 12px;
-}
+.files-section h3{font-size:15px;margin:20px 0 12px}
 .file-item{
   background:var(--panel);
   border:1px solid var(--line);
@@ -414,11 +420,7 @@ a{color:inherit;text-decoration:none}
 }
 .file-name{font-size:12px;font-weight:bold}
 .file-size{font-size:11px;color:var(--muted);margin-top:6px}
-.file-status{
-  font-size:10px;
-  color:var(--green);
-  margin-top:7px;
-}
+.file-status{font-size:10px;color:var(--green);margin-top:7px}
 .download-btn{
   display:inline-block;
   background:linear-gradient(120deg,#2879ed,#5149dc);
@@ -549,14 +551,12 @@ a{color:inherit;text-decoration:none}
   يتم عرض الملفات والروابط المتوفرة في قاعدة البيانات فقط.
 </footer>
 
-<!-- نافذة تفاصيل اللعبة -->
 <div class="modal" id="gameModal">
   <div class="modal-box">
     <div class="modal-head">
       <strong>تفاصيل اللعبة</strong>
-      <button class="close" id="closeModal">×</button>
+      <button class="close" id="closeModal" type="button">×</button>
     </div>
-
     <div id="modalContent"></div>
   </div>
 </div>
@@ -566,6 +566,7 @@ const DATA_URL = "./games.json";
 
 let games = [];
 let activeCategory = "";
+let selectedGame = 0;
 
 const grid = document.getElementById("gamesGrid");
 const searchInput = document.getElementById("searchInput");
@@ -652,7 +653,6 @@ async function loadGames() {
     }
 
     const data = await response.json();
-
     const list = Array.isArray(data) ? data : data.games;
 
     if (!Array.isArray(list)) {
@@ -660,7 +660,6 @@ async function loadGames() {
     }
 
     games = list.map(normalizeGame);
-
     document.getElementById("totalGames").textContent = games.length;
 
     buildCategories();
@@ -740,6 +739,7 @@ function renderGames() {
     `عرض ${result.length} من ${games.length} لعبة`;
 
   if (!result.length) {
+    selectedGame = 0;
     grid.innerHTML = `
       <div class="empty">
         <h3>لا توجد ألعاب مطابقة</h3>
@@ -756,16 +756,20 @@ function renderGames() {
       : "غير مقيم";
 
     return `
-      <article class="game-card" data-id="${game.id}">
+      <article class="game-card"
+        data-id="${game.id}"
+        tabindex="0"
+        role="button"
+        aria-label="عرض تفاصيل ${escapeHTML(game.name)}">
         <div class="cover">
           ${
             image
             ? `<img src="${escapeHTML(image)}"
                  alt="${escapeHTML(game.name)}"
                  loading="lazy"
-                 onerror="this.parentElement.innerHTML='<div class=cover-placeholder>🎮<br>${escapeHTML(game.name)}</div>'">`
+                 onerror="this.parentElement.innerHTML='<div class=cover-placeholder>لعبة</div>'">`
             : `<div class="cover-placeholder">
-                 🎮<br>${escapeHTML(game.name)}
+                 لعبة<br>${escapeHTML(game.name)}
                </div>`
           }
         </div>
@@ -784,10 +788,54 @@ function renderGames() {
       </article>`;
   }).join("");
 
-  grid.querySelectorAll(".game-card").forEach(card => {
+  const cards = [...grid.querySelectorAll(".game-card")];
+
+  cards.forEach((card, index) => {
     card.addEventListener("click", () => {
+      selectedGame = index;
       openGame(Number(card.dataset.id));
     });
+
+    card.addEventListener("focus", () => {
+      selectedGame = index;
+      updateSelectedCard();
+    });
+  });
+
+  selectedGame = Math.min(selectedGame, cards.length - 1);
+  updateSelectedCard();
+}
+
+function updateSelectedCard() {
+  const cards = [...grid.querySelectorAll(".game-card")];
+
+  if (!cards.length) {
+    selectedGame = 0;
+    return;
+  }
+
+  selectedGame = Math.max(0, Math.min(selectedGame, cards.length - 1));
+
+  cards.forEach((card, index) => {
+    card.classList.toggle("selected", index === selectedGame);
+  });
+}
+
+function moveSelection(direction) {
+  const cards = [...grid.querySelectorAll(".game-card")];
+  if (!cards.length) return;
+
+  selectedGame += direction;
+
+  if (selectedGame < 0) selectedGame = cards.length - 1;
+  if (selectedGame >= cards.length) selectedGame = 0;
+
+  updateSelectedCard();
+
+  cards[selectedGame].focus({preventScroll:true});
+  cards[selectedGame].scrollIntoView({
+    behavior:"smooth",
+    block:"nearest"
   });
 }
 
@@ -848,7 +896,6 @@ function openGame(id) {
   if (!game) return;
 
   const image = safeURL(game.image);
-
   const base = Array.isArray(game.base_game) ? game.base_game : [];
   const updates = Array.isArray(game.updates) ? game.updates : [];
   const dlc = Array.isArray(game.dlc) ? game.dlc : [];
@@ -862,7 +909,7 @@ function openGame(id) {
              alt="${escapeHTML(game.name)}"
              onerror="this.style.display='none'">`
         : `<div class="detail-cover cover-placeholder">
-             🎮<br>${escapeHTML(game.name)}
+             ${escapeHTML(game.name)}
            </div>`
       }
 
@@ -920,20 +967,37 @@ function openGame(id) {
 
   modal.classList.add("show");
   document.body.style.overflow = "hidden";
+  document.getElementById("closeModal").focus();
 }
 
 function closeModal() {
   modal.classList.remove("show");
   document.body.style.overflow = "";
+
+  const cards = [...grid.querySelectorAll(".game-card")];
+  if (cards.length) {
+    selectedGame = Math.min(selectedGame, cards.length - 1);
+    updateSelectedCard();
+    cards[selectedGame].focus();
+  }
 }
 
-searchInput.addEventListener("input", renderGames);
+searchInput.addEventListener("input", () => {
+  selectedGame = 0;
+  renderGames();
+});
+
 categorySelect.addEventListener("change", () => {
   activeCategory = categorySelect.value;
+  selectedGame = 0;
   updateFilterButtons();
   renderGames();
 });
-sortSelect.addEventListener("change", renderGames);
+
+sortSelect.addEventListener("change", () => {
+  selectedGame = 0;
+  renderGames();
+});
 
 document.getElementById("filters").addEventListener("click", event => {
   const button = event.target.closest(".filter-btn");
@@ -941,6 +1005,7 @@ document.getElementById("filters").addEventListener("click", event => {
 
   activeCategory = button.dataset.category || "";
   categorySelect.value = activeCategory;
+  selectedGame = 0;
   updateFilterButtons();
   renderGames();
 });
@@ -960,8 +1025,59 @@ modal.addEventListener("click", event => {
   if (event.target === modal) closeModal();
 });
 
+/* التحكم بلوحة المفاتيح ويد PS4 */
 document.addEventListener("keydown", event => {
-  if (event.key === "Escape") closeModal();
+  const active = document.activeElement;
+  const isTyping =
+    active &&
+    (
+      active.tagName === "INPUT" ||
+      active.tagName === "TEXTAREA" ||
+      active.tagName === "SELECT" ||
+      active.isContentEditable
+    );
+
+  if (modal.classList.contains("show")) {
+    if (event.key === "Escape" || event.key === "Backspace") {
+      event.preventDefault();
+      closeModal();
+    }
+    return;
+  }
+
+  if (isTyping) return;
+
+  const cards = [...grid.querySelectorAll(".game-card")];
+  if (!cards.length) return;
+
+  const isCardFocused = active && active.classList &&
+    active.classList.contains("game-card");
+
+  if (
+    event.key === "ArrowRight" ||
+    event.key === "ArrowDown"
+  ) {
+    event.preventDefault();
+    moveSelection(1);
+    return;
+  }
+
+  if (
+    event.key === "ArrowLeft" ||
+    event.key === "ArrowUp"
+  ) {
+    event.preventDefault();
+    moveSelection(-1);
+    return;
+  }
+
+  if (
+    event.key === "Enter" &&
+    isCardFocused
+  ) {
+    event.preventDefault();
+    cards[selectedGame].click();
+  }
 });
 
 loadGames();
