@@ -87,15 +87,17 @@ jobs:
 
           "$OO_PS4_TOOLCHAIN/bin/linux/create-fself" \
             -in=build/app.elf \
-            -out=build/app.oelf \
+            -out=build/eboot.bin \
             --eboot "eboot.bin" \
             --paid 0x3800000000000011
 
-          test -s eboot.bin
+          test -s build/eboot.bin
 
       - name: Generate App Icon
+        shell: bash
         run: |
-          mkdir -p sce_sys
+          set -euo pipefail
+          mkdir -p build/sce_sys
 
           python3 - <<'PY'
           from PIL import Image, ImageDraw
@@ -117,10 +119,10 @@ jobs:
               fill=(220, 180, 85)
           )
 
-          image.save("sce_sys/icon0.png", format="PNG")
+          image.save("build/sce_sys/icon0.png", format="PNG")
           PY
 
-          test -s sce_sys/icon0.png
+          test -s build/sce_sys/icon0.png
 
       - name: Create PS4 Package Metadata
         shell: bash
@@ -128,21 +130,22 @@ jobs:
           set -euo pipefail
 
           TOOL="$OO_PS4_TOOLCHAIN/bin/linux/PkgTool.Core"
+          SFO="build/sce_sys/param.sfo"
 
-          "$TOOL" sfo_new sce_sys/param.sfo
+          "$TOOL" sfo_new "$SFO"
 
-          "$TOOL" sfo_setentry sce_sys/param.sfo APP_TYPE --type Integer --maxsize 4 --value 1
-          "$TOOL" sfo_setentry sce_sys/param.sfo APP_VER --type Utf8 --maxsize 8 --value "1.00"
-          "$TOOL" sfo_setentry sce_sys/param.sfo ATTRIBUTE --type Integer --maxsize 4 --value 0
-          "$TOOL" sfo_setentry sce_sys/param.sfo CATEGORY --type Utf8 --maxsize 4 --value "gd"
-          "$TOOL" sfo_setentry sce_sys/param.sfo CONTENT_ID --type Utf8 --maxsize 48 --value "IV0000-ABKL00001_00-ABUKLIFAHSTORE000"
-          "$TOOL" sfo_setentry sce_sys/param.sfo DOWNLOAD_DATA_SIZE --type Integer --maxsize 4 --value 0
-          "$TOOL" sfo_setentry sce_sys/param.sfo SYSTEM_VER --type Integer --maxsize 4 --value 0
-          "$TOOL" sfo_setentry sce_sys/param.sfo TITLE --type Utf8 --maxsize 128 --value "ABUKLIFAH STORE"
-          "$TOOL" sfo_setentry sce_sys/param.sfo TITLE_ID --type Utf8 --maxsize 12 --value "ABKL00001"
-          "$TOOL" sfo_setentry sce_sys/param.sfo VERSION --type Utf8 --maxsize 8 --value "1.00"
+          "$TOOL" sfo_setentry "$SFO" APP_TYPE --type Integer --maxsize 4 --value 1
+          "$TOOL" sfo_setentry "$SFO" APP_VER --type Utf8 --maxsize 8 --value "1.00"
+          "$TOOL" sfo_setentry "$SFO" ATTRIBUTE --type Integer --maxsize 4 --value 0
+          "$TOOL" sfo_setentry "$SFO" CATEGORY --type Utf8 --maxsize 4 --value "gd"
+          "$TOOL" sfo_setentry "$SFO" CONTENT_ID --type Utf8 --maxsize 48 --value "IV0000-ABKL00001_00-ABUKLIFAHSTORE000"
+          "$TOOL" sfo_setentry "$SFO" DOWNLOAD_DATA_SIZE --type Integer --maxsize 4 --value 0
+          "$TOOL" sfo_setentry "$SFO" SYSTEM_VER --type Integer --maxsize 4 --value 0
+          "$TOOL" sfo_setentry "$SFO" TITLE --type Utf8 --maxsize 128 --value "ABUKLIFAH STORE"
+          "$TOOL" sfo_setentry "$SFO" TITLE_ID --type Utf8 --maxsize 12 --value "ABKL00001"
+          "$TOOL" sfo_setentry "$SFO" VERSION --type Utf8 --maxsize 8 --value "1.00"
 
-          test -s sce_sys/param.sfo
+          test -s "$SFO"
 
       - name: Create GP4 Package
         shell: bash
@@ -164,13 +167,13 @@ jobs:
           "$OO_PS4_TOOLCHAIN/bin/linux/PkgTool.Core" \
             pkg_build build/ABUKLIFAH.gp4 .
 
-          find . -maxdepth 2 -type f -name "*.pkg" -print
+          find . -maxdepth 3 -type f -name "*.pkg" -print
 
-          test -n "$(find . -maxdepth 2 -type f -name '*.pkg' -print -quit)"
+          test -n "$(find . -maxdepth 3 -type f -name '*.pkg' -print -quit)"
 
       - name: Upload PS4 PKG
         uses: actions/upload-artifact@v4
         with:
           name: ABUKLIFAH-STORE-PS4-PKG
-          path: "*.pkg"
+          path: "**/*.pkg"
           if-no-files-found: error
