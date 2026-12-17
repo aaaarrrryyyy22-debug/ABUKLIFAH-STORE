@@ -44,16 +44,16 @@
     "released": null,
     "image": null,
     "description": "متصفح ومحمّل ومثبت حزم PS4. لا يتضمن ألعابًا أو ملفات PKG تجارية.",
-    "version": "راجع آخر إصدار",
-    "size": "يتغير حسب الإصدار",
+    "version": "v01.06",
+    "size": "44.9 MB",
     "store_url": "https://github.com/jw-notes/FPKGiPLUS-PS4",
     "base_game": [
       {
-        "name": "FPKGi+ Official Releases",
-        "size": "يتغير حسب الإصدار",
-        "version": "آخر إصدار متاح",
-        "url": "https://github.com/jw-notes/FPKGiPLUS-PS4/releases/latest",
-        "download_type": "release_page"
+        "name": "FPKGi+ v01.06",
+        "size": "44.9 MB",
+        "version": "v01.06",
+        "url": "https://github.com/jw-notes/FPKGiPLUS-PS4/releases/download/v01.06/IV0000-FPKP00001_00-FPKGIPLUS0000000.pkg",
+        "download_type": "pkg"
       }
     ],
     "updates": [],
