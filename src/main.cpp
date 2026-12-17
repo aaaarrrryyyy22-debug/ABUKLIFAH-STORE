@@ -1,7 +1,12 @@
-#include <stdio.h>
+#include <orbis/libkernel.h>
 
-int main()
+int main(void)
 {
-    printf("ABUKLIFAH STORE\n");
+    // إبقاء التطبيق قيد التشغيل لاختبار نجاح الإقلاع
+    for (;;)
+    {
+        sceKernelUsleep(1000000);
+    }
+
     return 0;
 }
