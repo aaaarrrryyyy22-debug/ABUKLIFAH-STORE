@@ -67,7 +67,7 @@
   {
     "name": "The Binding of Isaac: Repentance",
     "category": "Action",
-    "rating": 4.71,
+    "rating": 4.72,
     "released": "2021-03-31",
     "image": "https://media.rawg.io/media/screenshots/f76/f76b46caccc642a46fa7e9ef7406b38b.jpg",
     "description": "",
@@ -312,19 +312,6 @@
     "slug": "god-of-war-2"
   },
   {
-    "name": "Shovel Knight: Specter of Torment",
-    "category": "Indie، Platformer، Adventure، Action",
-    "rating": 4.52,
-    "released": "2017-03-03",
-    "image": "https://media.rawg.io/media/screenshots/74f/74fa557d473ce29a1891fb1ff7641d1e.jpg",
-    "description": "",
-    "version": "غير متوفر",
-    "size": "غير متوفر",
-    "url": "",
-    "rawg_id": 9819,
-    "slug": "shovel-knight-specter-of-torment"
-  },
-  {
     "name": "Divinity: Original Sin 2 - Definitive Edition",
     "category": "RPG",
     "rating": 4.52,
@@ -336,6 +323,19 @@
     "url": "",
     "rawg_id": 59199,
     "slug": "divinity-original-sin-ii-definitive-edition"
+  },
+  {
+    "name": "Shovel Knight: Specter of Torment",
+    "category": "Indie، Platformer، Adventure، Action",
+    "rating": 4.52,
+    "released": "2017-03-03",
+    "image": "https://media.rawg.io/media/screenshots/74f/74fa557d473ce29a1891fb1ff7641d1e.jpg",
+    "description": "",
+    "version": "غير متوفر",
+    "size": "غير متوفر",
+    "url": "",
+    "rawg_id": 9819,
+    "slug": "shovel-knight-specter-of-torment"
   },
   {
     "name": "Shovel Knight: Shovel of Hope",
@@ -559,32 +559,6 @@
     "slug": "monster-hunter-world-iceborne"
   },
   {
-    "name": "It Takes Two",
-    "category": "Platformer، Adventure، Action",
-    "rating": 4.46,
-    "released": "2021-03-26",
-    "image": "https://media.rawg.io/media/games/d47/d479582ed0a46496ad34f65c7099d7e5.jpg",
-    "description": "",
-    "version": "غير متوفر",
-    "size": "غير متوفر",
-    "url": "",
-    "rawg_id": 455597,
-    "slug": "it-takes-two-2"
-  },
-  {
-    "name": "The Great Ace Attorney Chronicles",
-    "category": "Adventure",
-    "rating": 4.46,
-    "released": "2015-07-09",
-    "image": "https://media.rawg.io/media/games/74a/74a324529a14915adfc887d257f16f86.jpg",
-    "description": "",
-    "version": "غير متوفر",
-    "size": "غير متوفر",
-    "url": "",
-    "rawg_id": 602357,
-    "slug": "the-great-ace-attorney-chronicles"
-  },
-  {
     "name": "The Last of Us: Left Behind",
     "category": "Shooter، Adventure، Action",
     "rating": 4.46,
@@ -609,6 +583,19 @@
     "url": "",
     "rawg_id": 977470,
     "slug": "elden-ring-shadow-of-the-erdtree"
+  },
+  {
+    "name": "The Great Ace Attorney Chronicles",
+    "category": "Adventure",
+    "rating": 4.46,
+    "released": "2015-07-09",
+    "image": "https://media.rawg.io/media/games/74a/74a324529a14915adfc887d257f16f86.jpg",
+    "description": "",
+    "version": "غير متوفر",
+    "size": "غير متوفر",
+    "url": "",
+    "rawg_id": 602357,
+    "slug": "the-great-ace-attorney-chronicles"
   },
   {
     "name": "Dark Souls III: Ashes of Ariandel",
@@ -648,6 +635,19 @@
     "url": "",
     "rawg_id": 58134,
     "slug": "marvels-spider-man"
+  },
+  {
+    "name": "It Takes Two",
+    "category": "Platformer، Adventure، Action",
+    "rating": 4.45,
+    "released": "2021-03-26",
+    "image": "https://media.rawg.io/media/games/d47/d479582ed0a46496ad34f65c7099d7e5.jpg",
+    "description": "",
+    "version": "غير متوفر",
+    "size": "غير متوفر",
+    "url": "",
+    "rawg_id": 455597,
+    "slug": "it-takes-two-2"
   },
   {
     "name": "Persona 4 Golden",
@@ -767,19 +767,6 @@
     "slug": "the-binding-of-isaac-afterbirth"
   },
   {
-    "name": "Ultimate Doom",
-    "category": "Shooter، Action",
-    "rating": 4.43,
-    "released": "1995-12-31",
-    "image": "https://media.rawg.io/media/screenshots/601/601a7eb90b02a424090f9a67dbc316d3.jpg",
-    "description": "",
-    "version": "غير متوفر",
-    "size": "غير متوفر",
-    "url": "",
-    "rawg_id": 22412,
-    "slug": "ultimate-doom"
-  },
-  {
     "name": "Assassin's Creed II",
     "category": "Action",
     "rating": 4.43,
@@ -791,6 +778,19 @@
     "url": "",
     "rawg_id": 28568,
     "slug": "assassins-creed-ii"
+  },
+  {
+    "name": "Ultimate Doom",
+    "category": "Shooter، Action",
+    "rating": 4.43,
+    "released": "1995-12-31",
+    "image": "https://media.rawg.io/media/screenshots/601/601a7eb90b02a424090f9a67dbc316d3.jpg",
+    "description": "",
+    "version": "غير متوفر",
+    "size": "غير متوفر",
+    "url": "",
+    "rawg_id": 22412,
+    "slug": "ultimate-doom"
   },
   {
     "name": "BioShock Infinite: Burial at Sea - Episode Two",
@@ -845,19 +845,6 @@
     "slug": "assassins-creed-the-ezio-collection"
   },
   {
-    "name": "God of War: Ragnarök",
-    "category": "Action",
-    "rating": 4.42,
-    "released": "2022-11-09",
-    "image": "https://media.rawg.io/media/games/1c3/1c305096502c475c00276c827f0fd697.jpg",
-    "description": "",
-    "version": "غير متوفر",
-    "size": "غير متوفر",
-    "url": "",
-    "rawg_id": 494384,
-    "slug": "god-of-war-ragnarok"
-  },
-  {
     "name": "Judgment (2019)",
     "category": "Adventure، Action",
     "rating": 4.41,
@@ -871,19 +858,6 @@
     "slug": "judgment-2"
   },
   {
-    "name": "Hades",
-    "category": "Indie، Adventure، Action، RPG",
-    "rating": 4.41,
-    "released": "2020-09-17",
-    "image": "https://media.rawg.io/media/games/1f4/1f47a270b8f241e4676b14d39ec620f7.jpg",
-    "description": "",
-    "version": "غير متوفر",
-    "size": "غير متوفر",
-    "url": "",
-    "rawg_id": 274755,
-    "slug": "hades-2018"
-  },
-  {
     "name": "The Last of Us Part II",
     "category": "Shooter، Adventure، Action",
     "rating": 4.41,
@@ -895,6 +869,19 @@
     "url": "",
     "rawg_id": 51325,
     "slug": "the-last-of-us-part-2"
+  },
+  {
+    "name": "Hades",
+    "category": "Indie، Adventure، Action، RPG",
+    "rating": 4.41,
+    "released": "2020-09-17",
+    "image": "https://media.rawg.io/media/games/1f4/1f47a270b8f241e4676b14d39ec620f7.jpg",
+    "description": "",
+    "version": "غير متوفر",
+    "size": "غير متوفر",
+    "url": "",
+    "rawg_id": 274755,
+    "slug": "hades-2018"
   },
   {
     "name": "Devil May Cry 3: Dante's Awakening Special Edition",
@@ -949,6 +936,19 @@
     "slug": "red-dead-redemption"
   },
   {
+    "name": "God of War: Ragnarök",
+    "category": "Action",
+    "rating": 4.41,
+    "released": "2022-11-09",
+    "image": "https://media.rawg.io/media/games/1c3/1c305096502c475c00276c827f0fd697.jpg",
+    "description": "",
+    "version": "غير متوفر",
+    "size": "غير متوفر",
+    "url": "",
+    "rawg_id": 494384,
+    "slug": "god-of-war-ragnarok"
+  },
+  {
     "name": "Hollow Knight",
     "category": "Platformer، Indie، Action",
     "rating": 4.4,
@@ -975,19 +975,6 @@
     "slug": "batman-arkham-city-2"
   },
   {
-    "name": "Batman: Arkham City - Game of the Year Edition",
-    "category": "Adventure، Action",
-    "rating": 4.4,
-    "released": "2012-09-07",
-    "image": "https://media.rawg.io/media/games/c50/c5085506fe4b5e20fc7aa5ace842c20b.jpg",
-    "description": "",
-    "version": "غير متوفر",
-    "size": "غير متوفر",
-    "url": "",
-    "rawg_id": 17576,
-    "slug": "batman-arkham-city-goty"
-  },
-  {
     "name": "Bloodborne",
     "category": "Action، RPG",
     "rating": 4.4,
@@ -1012,6 +999,19 @@
     "url": "",
     "rawg_id": 56184,
     "slug": "resident-evil-4"
+  },
+  {
+    "name": "Batman: Arkham City - Game of the Year Edition",
+    "category": "Adventure، Action",
+    "rating": 4.4,
+    "released": "2012-09-07",
+    "image": "https://media.rawg.io/media/games/c50/c5085506fe4b5e20fc7aa5ace842c20b.jpg",
+    "description": "",
+    "version": "غير متوفر",
+    "size": "غير متوفر",
+    "url": "",
+    "rawg_id": 17576,
+    "slug": "batman-arkham-city-goty"
   },
   {
     "name": "Dark Souls III",
@@ -1092,19 +1092,6 @@
     "slug": "modern-warfare"
   },
   {
-    "name": "Stardew Valley",
-    "category": "Indie، RPG، Simulation",
-    "rating": 4.39,
-    "released": "2016-02-25",
-    "image": "https://media.rawg.io/media/games/713/713269608dc8f2f40f5a670a14b2de94.jpg",
-    "description": "",
-    "version": "غير متوفر",
-    "size": "غير متوفر",
-    "url": "",
-    "rawg_id": 654,
-    "slug": "stardew-valley"
-  },
-  {
     "name": "Zero Escape: The Nonary Games",
     "category": "Adventure",
     "rating": 4.39,
@@ -1116,6 +1103,19 @@
     "url": "",
     "rawg_id": 115,
     "slug": "zero-escape-the-nonary-games"
+  },
+  {
+    "name": "Stardew Valley",
+    "category": "Indie، RPG، Simulation",
+    "rating": 4.39,
+    "released": "2016-02-25",
+    "image": "https://media.rawg.io/media/games/713/713269608dc8f2f40f5a670a14b2de94.jpg",
+    "description": "",
+    "version": "غير متوفر",
+    "size": "غير متوفر",
+    "url": "",
+    "rawg_id": 654,
+    "slug": "stardew-valley"
   },
   {
     "name": "Sayonara Wild Hearts",
@@ -1131,19 +1131,6 @@
     "slug": "sayonara-wild-hearts"
   },
   {
-    "name": "Batman: Arkham Asylum Game of the Year Edition",
-    "category": "Platformer، Adventure، Action",
-    "rating": 4.39,
-    "released": "2010-03-26",
-    "image": "https://media.rawg.io/media/games/fd8/fd882c8267a44621a0de6f9cec77ae90.jpg",
-    "description": "",
-    "version": "غير متوفر",
-    "size": "غير متوفر",
-    "url": "",
-    "rawg_id": 17572,
-    "slug": "batman-aa-goty"
-  },
-  {
     "name": "The Wolf Among Us",
     "category": "Adventure",
     "rating": 4.39,
@@ -1155,6 +1142,19 @@
     "url": "",
     "rawg_id": 1682,
     "slug": "the-wolf-among-us"
+  },
+  {
+    "name": "Batman: Arkham Asylum Game of the Year Edition",
+    "category": "Platformer، Adventure، Action",
+    "rating": 4.39,
+    "released": "2010-03-26",
+    "image": "https://media.rawg.io/media/games/fd8/fd882c8267a44621a0de6f9cec77ae90.jpg",
+    "description": "",
+    "version": "غير متوفر",
+    "size": "غير متوفر",
+    "url": "",
+    "rawg_id": 17572,
+    "slug": "batman-aa-goty"
   },
   {
     "name": "Unicorn Overlord",
@@ -1209,6 +1209,19 @@
     "slug": "final-fantasy-xiv-endwalker"
   },
   {
+    "name": "Hotline Miami",
+    "category": "Indie، Shooter، Arcade، Action",
+    "rating": 4.38,
+    "released": "2012-10-22",
+    "image": "https://media.rawg.io/media/games/9fa/9fa63622543e5d4f6d99aa9d73b043de.jpg",
+    "description": "",
+    "version": "غير متوفر",
+    "size": "غير متوفر",
+    "url": "",
+    "rawg_id": 3612,
+    "slug": "hotline-miami"
+  },
+  {
     "name": "BioShock Infinite",
     "category": "Shooter، Action",
     "rating": 4.38,
@@ -1235,17 +1248,17 @@
     "slug": "shadows-die-twice"
   },
   {
-    "name": "Hotline Miami",
-    "category": "Indie، Shooter، Arcade، Action",
+    "name": "DOOM II",
+    "category": "Shooter، Action",
     "rating": 4.38,
-    "released": "2012-10-22",
-    "image": "https://media.rawg.io/media/games/9fa/9fa63622543e5d4f6d99aa9d73b043de.jpg",
+    "released": "1994-09-30",
+    "image": "https://media.rawg.io/media/games/38a/38af969459ad6e5de116ec8a4a84218c.jpg",
     "description": "",
     "version": "غير متوفر",
     "size": "غير متوفر",
     "url": "",
-    "rawg_id": 3612,
-    "slug": "hotline-miami"
+    "rawg_id": 17975,
+    "slug": "doom-ii"
   },
   {
     "name": "Horizon Zero Dawn: The Frozen Wilds",
@@ -1261,19 +1274,6 @@
     "slug": "horizon-zero-dawn-the-frozen-wilds"
   },
   {
-    "name": "Uncharted 2: Among Thieves",
-    "category": "Shooter، Action",
-    "rating": 4.38,
-    "released": "2009-10-13",
-    "image": "https://media.rawg.io/media/games/74b/74b239f6ef0216a2f66e652d54abb2e6.jpg",
-    "description": "",
-    "version": "غير متوفر",
-    "size": "غير متوفر",
-    "url": "",
-    "rawg_id": 22513,
-    "slug": "uncharted-2-among-thieves"
-  },
-  {
     "name": "DOOM",
     "category": "Shooter، Action",
     "rating": 4.38,
@@ -1287,17 +1287,17 @@
     "slug": "doom-2"
   },
   {
-    "name": "DOOM II",
+    "name": "Uncharted 2: Among Thieves",
     "category": "Shooter، Action",
     "rating": 4.38,
-    "released": "1994-09-30",
-    "image": "https://media.rawg.io/media/games/38a/38af969459ad6e5de116ec8a4a84218c.jpg",
+    "released": "2009-10-13",
+    "image": "https://media.rawg.io/media/games/74b/74b239f6ef0216a2f66e652d54abb2e6.jpg",
     "description": "",
     "version": "غير متوفر",
     "size": "غير متوفر",
     "url": "",
-    "rawg_id": 17975,
-    "slug": "doom-ii"
+    "rawg_id": 22513,
+    "slug": "uncharted-2-among-thieves"
   },
   {
     "name": "Gnosia",
@@ -1359,6 +1359,45 @@
     "slug": "rocksmith-2014-edition-remastered"
   },
   {
+    "name": "What Remains of Edith Finch",
+    "category": "Indie، Adventure",
+    "rating": 4.38,
+    "released": "2017-04-23",
+    "image": "https://media.rawg.io/media/games/34e/34e100b1f648de99f32d477065f04653.jpg",
+    "description": "",
+    "version": "غير متوفر",
+    "size": "غير متوفر",
+    "url": "",
+    "rawg_id": 42,
+    "slug": "what-remains-of-edith-finch"
+  },
+  {
+    "name": "Elden Ring",
+    "category": "Action، RPG",
+    "rating": 4.38,
+    "released": "2022-02-25",
+    "image": "https://media.rawg.io/media/games/b29/b294fdd866dcdb643e7bab370a552855.jpg",
+    "description": "",
+    "version": "غير متوفر",
+    "size": "غير متوفر",
+    "url": "",
+    "rawg_id": 326243,
+    "slug": "elden-ring"
+  },
+  {
+    "name": "Dishonored",
+    "category": "Adventure، Action، RPG",
+    "rating": 4.38,
+    "released": "2012-09-25",
+    "image": "https://media.rawg.io/media/games/4e6/4e6e8e7f50c237d76f38f3c885dae3d2.jpg",
+    "description": "",
+    "version": "غير متوفر",
+    "size": "غير متوفر",
+    "url": "",
+    "rawg_id": 4248,
+    "slug": "dishonored"
+  },
+  {
     "name": "Resident Evil (2002)",
     "category": "Action",
     "rating": 4.38,
@@ -1385,69 +1424,17 @@
     "slug": "doom"
   },
   {
-    "name": "Dishonored",
-    "category": "Adventure، Action، RPG",
-    "rating": 4.38,
-    "released": "2012-09-25",
-    "image": "https://media.rawg.io/media/games/4e6/4e6e8e7f50c237d76f38f3c885dae3d2.jpg",
-    "description": "",
-    "version": "غير متوفر",
-    "size": "غير متوفر",
-    "url": "",
-    "rawg_id": 4248,
-    "slug": "dishonored"
-  },
-  {
-    "name": "Elden Ring",
-    "category": "Action، RPG",
-    "rating": 4.38,
-    "released": "2022-02-25",
-    "image": "https://media.rawg.io/media/games/b29/b294fdd866dcdb643e7bab370a552855.jpg",
-    "description": "",
-    "version": "غير متوفر",
-    "size": "غير متوفر",
-    "url": "",
-    "rawg_id": 326243,
-    "slug": "elden-ring"
-  },
-  {
-    "name": "What Remains of Edith Finch",
-    "category": "Indie، Adventure",
-    "rating": 4.38,
-    "released": "2017-04-23",
-    "image": "https://media.rawg.io/media/games/34e/34e100b1f648de99f32d477065f04653.jpg",
-    "description": "",
-    "version": "غير متوفر",
-    "size": "غير متوفر",
-    "url": "",
-    "rawg_id": 42,
-    "slug": "what-remains-of-edith-finch"
-  },
-  {
-    "name": "Hypnospace Outlaw",
-    "category": "Simulation",
+    "name": "Divinity: Original Sin 2",
+    "category": "Strategy، RPG",
     "rating": 4.37,
-    "released": "2015-12-21",
-    "image": "https://media.rawg.io/media/screenshots/112/112ebaa7f44e9b720d6a47a16af245d2.jpg",
+    "released": "2017-09-14",
+    "image": "https://media.rawg.io/media/games/424/424facd40f4eb1f2794fe4b4bb28a277.jpg",
     "description": "",
     "version": "غير متوفر",
     "size": "غير متوفر",
     "url": "",
-    "rawg_id": 64173,
-    "slug": "hypnospace-outlaw"
-  },
-  {
-    "name": "Little Nightmares II",
-    "category": "Platformer، Adventure، Action",
-    "rating": 4.37,
-    "released": "2021-02-10",
-    "image": "https://media.rawg.io/media/games/c2a/c2a7dc4540eb79aaff7099ae691105d3.jpg",
-    "description": "",
-    "version": "غير متوفر",
-    "size": "غير متوفر",
-    "url": "",
-    "rawg_id": 366881,
-    "slug": "little-nightmares-ii"
+    "rawg_id": 10073,
+    "slug": "divinity-original-sin-2"
   },
   {
     "name": "Cuphead",
@@ -1463,17 +1450,17 @@
     "slug": "cuphead"
   },
   {
-    "name": "Divinity: Original Sin 2",
-    "category": "Strategy، RPG",
+    "name": "Inscryption",
+    "category": "Indie، Strategy، Adventure",
     "rating": 4.37,
-    "released": "2017-09-14",
-    "image": "https://media.rawg.io/media/games/424/424facd40f4eb1f2794fe4b4bb28a277.jpg",
+    "released": "2021-10-19",
+    "image": "https://media.rawg.io/media/games/73e/73efc5c0ac6f354271dae610276f617c.jpg",
     "description": "",
     "version": "غير متوفر",
     "size": "غير متوفر",
     "url": "",
-    "rawg_id": 10073,
-    "slug": "divinity-original-sin-2"
+    "rawg_id": 479694,
+    "slug": "inscryption"
   },
   {
     "name": "Uncharted 3: Drake's Deception",
@@ -1489,30 +1476,30 @@
     "slug": "uncharted-3-drakes-deception"
   },
   {
-    "name": "Inscryption",
-    "category": "Indie، Strategy، Adventure",
+    "name": "Little Nightmares II",
+    "category": "Platformer، Adventure، Action",
     "rating": 4.37,
-    "released": "2021-10-19",
-    "image": "https://media.rawg.io/media/games/73e/73efc5c0ac6f354271dae610276f617c.jpg",
+    "released": "2021-02-10",
+    "image": "https://media.rawg.io/media/games/c2a/c2a7dc4540eb79aaff7099ae691105d3.jpg",
     "description": "",
     "version": "غير متوفر",
     "size": "غير متوفر",
     "url": "",
-    "rawg_id": 479694,
-    "slug": "inscryption"
+    "rawg_id": 366881,
+    "slug": "little-nightmares-ii"
   },
   {
-    "name": "Cocoon",
-    "category": "Indie، Adventure، Puzzle",
+    "name": "Hypnospace Outlaw",
+    "category": "Simulation",
     "rating": 4.37,
-    "released": "2023-09-29",
-    "image": "https://media.rawg.io/media/games/153/153e8d78ac19e959214dadefb8c27310.jpg",
+    "released": "2015-12-21",
+    "image": "https://media.rawg.io/media/screenshots/112/112ebaa7f44e9b720d6a47a16af245d2.jpg",
     "description": "",
     "version": "غير متوفر",
     "size": "غير متوفر",
     "url": "",
-    "rawg_id": 801623,
-    "slug": "cocoon-2"
+    "rawg_id": 64173,
+    "slug": "hypnospace-outlaw"
   },
   {
     "name": "Sunset Riders",
@@ -1567,6 +1554,32 @@
     "slug": "hollow-knight-silksong"
   },
   {
+    "name": "Planescape: Torment: Enhanced Edition",
+    "category": "Strategy، Adventure، RPG",
+    "rating": 4.37,
+    "released": "2017-04-11",
+    "image": "https://media.rawg.io/media/games/399/3990e15f219261780b30f20cdc62266b.jpg",
+    "description": "",
+    "version": "غير متوفر",
+    "size": "غير متوفر",
+    "url": "",
+    "rawg_id": 10579,
+    "slug": "planescape-torment-enhanced-edition"
+  },
+  {
+    "name": "The Stanley Parable: Ultra Deluxe",
+    "category": "Casual، Indie، Adventure",
+    "rating": 4.37,
+    "released": "2022-04-27",
+    "image": "https://media.rawg.io/media/games/c4e/c4e3ad247e93d3a5dc40aa215a778a9c.jpg",
+    "description": "",
+    "version": "غير متوفر",
+    "size": "غير متوفر",
+    "url": "",
+    "rawg_id": 274758,
+    "slug": "the-stanley-parable-ultra-deluxe"
+  },
+  {
     "name": "Castlevania Requiem: Symphony of the Night & Rondo of Blood",
     "category": "Action",
     "rating": 4.37,
@@ -1578,19 +1591,6 @@
     "url": "",
     "rawg_id": 244879,
     "slug": "castlevania-requiem-symphony-of-the-night-rondo-of"
-  },
-  {
-    "name": "SUPERHOT VR",
-    "category": "Shooter، Indie، Action، Simulation",
-    "rating": 4.37,
-    "released": "2017-05-25",
-    "image": "https://media.rawg.io/media/screenshots/65e/65e41ec8f819b718adb4286b16df45e5.jpg",
-    "description": "",
-    "version": "غير متوفر",
-    "size": "غير متوفر",
-    "url": "",
-    "rawg_id": 23458,
-    "slug": "superhot-vr"
   },
   {
     "name": "DOOM Eternal",
@@ -1606,19 +1606,6 @@
     "slug": "doom-eternal"
   },
   {
-    "name": "Planescape: Torment: Enhanced Edition",
-    "category": "Strategy، Adventure، RPG",
-    "rating": 4.37,
-    "released": "2017-04-11",
-    "image": "https://media.rawg.io/media/games/399/3990e15f219261780b30f20cdc62266b.jpg",
-    "description": "",
-    "version": "غير متوفر",
-    "size": "غير متوفر",
-    "url": "",
-    "rawg_id": 10579,
-    "slug": "planescape-torment-enhanced-edition"
-  },
-  {
     "name": "Celeste",
     "category": "Platformer، Indie",
     "rating": 4.37,
@@ -1632,17 +1619,17 @@
     "slug": "celeste"
   },
   {
-    "name": "The Stanley Parable: Ultra Deluxe",
-    "category": "Casual، Indie، Adventure",
+    "name": "SUPERHOT VR",
+    "category": "Shooter، Indie، Action، Simulation",
     "rating": 4.37,
-    "released": "2022-04-27",
-    "image": "https://media.rawg.io/media/games/c4e/c4e3ad247e93d3a5dc40aa215a778a9c.jpg",
+    "released": "2017-05-25",
+    "image": "https://media.rawg.io/media/screenshots/65e/65e41ec8f819b718adb4286b16df45e5.jpg",
     "description": "",
     "version": "غير متوفر",
     "size": "غير متوفر",
     "url": "",
-    "rawg_id": 274758,
-    "slug": "the-stanley-parable-ultra-deluxe"
+    "rawg_id": 23458,
+    "slug": "superhot-vr"
   },
   {
     "name": "Burnhouse Lane",
@@ -1684,19 +1671,6 @@
     "slug": "tetris-effect"
   },
   {
-    "name": "Yakuza 0",
-    "category": "Action، RPG",
-    "rating": 4.36,
-    "released": "2015-03-12",
-    "image": "https://media.rawg.io/media/games/ca1/ca16da30f86d8f4d36261de45fb35430.jpg",
-    "description": "",
-    "version": "غير متوفر",
-    "size": "غير متوفر",
-    "url": "",
-    "rawg_id": 492,
-    "slug": "yakuza-0"
-  },
-  {
     "name": "Final Fantasy VII (1997)",
     "category": "Adventure، Action، RPG",
     "rating": 4.36,
@@ -1708,6 +1682,19 @@
     "url": "",
     "rawg_id": 52939,
     "slug": "final-fantasy-vii"
+  },
+  {
+    "name": "Disco Elysium",
+    "category": "Indie، Adventure، RPG",
+    "rating": 4.36,
+    "released": "2019-10-14",
+    "image": "https://media.rawg.io/media/games/840/8408ad3811289a6a5830cae60fb0b62a.jpg",
+    "description": "",
+    "version": "غير متوفر",
+    "size": "غير متوفر",
+    "url": "",
+    "rawg_id": 262382,
+    "slug": "disco-elysium"
   },
   {
     "name": "Yakuza Kiwami 2",
@@ -1723,17 +1710,30 @@
     "slug": "yakuza-kiwami-2"
   },
   {
-    "name": "Disco Elysium",
-    "category": "Indie، Adventure، RPG",
+    "name": "Yakuza 0",
+    "category": "Action، RPG",
     "rating": 4.36,
-    "released": "2019-10-14",
-    "image": "https://media.rawg.io/media/games/840/8408ad3811289a6a5830cae60fb0b62a.jpg",
+    "released": "2015-03-12",
+    "image": "https://media.rawg.io/media/games/ca1/ca16da30f86d8f4d36261de45fb35430.jpg",
     "description": "",
     "version": "غير متوفر",
     "size": "غير متوفر",
     "url": "",
-    "rawg_id": 262382,
-    "slug": "disco-elysium"
+    "rawg_id": 492,
+    "slug": "yakuza-0"
+  },
+  {
+    "name": "Cocoon",
+    "category": "Indie، Adventure، Puzzle",
+    "rating": 4.36,
+    "released": "2023-09-29",
+    "image": "https://media.rawg.io/media/games/153/153e8d78ac19e959214dadefb8c27310.jpg",
+    "description": "",
+    "version": "غير متوفر",
+    "size": "غير متوفر",
+    "url": "",
+    "rawg_id": 801623,
+    "slug": "cocoon-2"
   },
   {
     "name": "The Walking Dead: Season 1",
@@ -1788,19 +1788,6 @@
     "slug": "psychonauts-2"
   },
   {
-    "name": "Judgment",
-    "category": "Adventure، Action",
-    "rating": 4.36,
-    "released": "2018-12-13",
-    "image": "https://media.rawg.io/media/games/338/33848ebb15683ea022c08f39f01b810f.jpg",
-    "description": "",
-    "version": "غير متوفر",
-    "size": "غير متوفر",
-    "url": "",
-    "rawg_id": 630676,
-    "slug": "judgment-2"
-  },
-  {
     "name": "VA-11 Hall-A: Cyberpunk Bartender Action",
     "category": "Adventure، Simulation",
     "rating": 4.36,
@@ -1812,6 +1799,32 @@
     "url": "",
     "rawg_id": 13404,
     "slug": "va-11-hall-a"
+  },
+  {
+    "name": "NieR Replicant v1.22474487139...",
+    "category": "Adventure، Action، RPG",
+    "rating": 4.36,
+    "released": "2021-04-23",
+    "image": "https://media.rawg.io/media/games/3ac/3ac2b5356ad764a87092d15cdcbee809.jpg",
+    "description": "",
+    "version": "غير متوفر",
+    "size": "غير متوفر",
+    "url": "",
+    "rawg_id": 422859,
+    "slug": "nier-replicant-v122474487139"
+  },
+  {
+    "name": "Judgment",
+    "category": "Adventure، Action",
+    "rating": 4.36,
+    "released": "2018-12-13",
+    "image": "https://media.rawg.io/media/games/338/33848ebb15683ea022c08f39f01b810f.jpg",
+    "description": "",
+    "version": "غير متوفر",
+    "size": "غير متوفر",
+    "url": "",
+    "rawg_id": 630676,
+    "slug": "judgment-2"
   },
   {
     "name": "Valiant Hearts: The Great War",
@@ -1840,17 +1853,17 @@
     "slug": "outer-wilds"
   },
   {
-    "name": "NieR Replicant v1.22474487139...",
-    "category": "Adventure، Action، RPG",
+    "name": "Danganronpa 2: Goodbye Despair",
+    "category": "Casual، Adventure",
     "rating": 4.36,
-    "released": "2021-04-23",
-    "image": "https://media.rawg.io/media/games/3ac/3ac2b5356ad764a87092d15cdcbee809.jpg",
+    "released": "2012-07-26",
+    "image": "https://media.rawg.io/media/games/a6c/a6cd31267a20a615d35f618e766208fc.jpg",
     "description": "",
     "version": "غير متوفر",
     "size": "غير متوفر",
     "url": "",
-    "rawg_id": 422859,
-    "slug": "nier-replicant-v122474487139"
+    "rawg_id": 3594,
+    "slug": "danganronpa-2-goodbye-despair"
   },
   {
     "name": "Lost in Play",
@@ -1866,19 +1879,6 @@
     "slug": "lost-in-play"
   },
   {
-    "name": "Danganronpa 2: Goodbye Despair",
-    "category": "Casual، Adventure",
-    "rating": 4.36,
-    "released": "2012-07-26",
-    "image": "https://media.rawg.io/media/games/a6c/a6cd31267a20a615d35f618e766208fc.jpg",
-    "description": "",
-    "version": "غير متوفر",
-    "size": "غير متوفر",
-    "url": "",
-    "rawg_id": 3594,
-    "slug": "danganronpa-2-goodbye-despair"
-  },
-  {
     "name": "Castle Crashers Remastered",
     "category": "غير محدد",
     "rating": 4.36,
@@ -1892,19 +1892,6 @@
     "slug": "castle-crashers-remastered"
   },
   {
-    "name": "Deltarune (itch)",
-    "category": "Adventure، RPG",
-    "rating": 4.35,
-    "released": "2018-10-30",
-    "image": "https://media.rawg.io/media/games/7a9/7a907fb5e158c8dc34e783d9c22674c3.jpg",
-    "description": "",
-    "version": "غير متوفر",
-    "size": "غير متوفر",
-    "url": "",
-    "rawg_id": 667350,
-    "slug": "deltarune"
-  },
-  {
     "name": "KINGDOM HEARTS HD 1.5 +2.5 ReMIX",
     "category": "Action، RPG",
     "rating": 4.35,
@@ -1916,6 +1903,19 @@
     "url": "",
     "rawg_id": 69,
     "slug": "kingdom-hearts-hd-1525-remix"
+  },
+  {
+    "name": "Deltarune (itch)",
+    "category": "Adventure، RPG",
+    "rating": 4.35,
+    "released": "2018-10-30",
+    "image": "https://media.rawg.io/media/games/7a9/7a907fb5e158c8dc34e783d9c22674c3.jpg",
+    "description": "",
+    "version": "غير متوفر",
+    "size": "غير متوفر",
+    "url": "",
+    "rawg_id": 667350,
+    "slug": "deltarune"
   },
   {
     "name": "Yakuza: Like a Dragon",
@@ -2022,19 +2022,6 @@
     "slug": "undertale"
   },
   {
-    "name": "Signalis",
-    "category": "Indie، Adventure، Action",
-    "rating": 4.35,
-    "released": "2022-10-27",
-    "image": "https://media.rawg.io/media/games/480/480295ba922318bb052d169174ec88aa.jpg",
-    "description": "",
-    "version": "غير متوفر",
-    "size": "غير متوفر",
-    "url": "",
-    "rawg_id": 424978,
-    "slug": "signalis"
-  },
-  {
     "name": "FINAL FANTASY X/X-2 HD Remaster",
     "category": "RPG",
     "rating": 4.35,
@@ -2061,17 +2048,30 @@
     "slug": "crow-country"
   },
   {
-    "name": "Resident Evil 7: Biohazard",
-    "category": "Shooter، Adventure، Action",
-    "rating": 4.34,
-    "released": "2017-01-23",
-    "image": "https://media.rawg.io/media/games/cee/cee577e2097a59b77193fe2bce94667d.jpg",
+    "name": "Horizon Forbidden West - Burning Shores",
+    "category": "Adventure، Action",
+    "rating": 4.35,
+    "released": "2023-04-19",
+    "image": "https://media.rawg.io/media/games/647/64747512270db10509f04880289d0135.jpg",
     "description": "",
     "version": "غير متوفر",
     "size": "غير متوفر",
     "url": "",
-    "rawg_id": 480,
-    "slug": "resident-evil-7-biohazard"
+    "rawg_id": 891228,
+    "slug": "horizon-forbidden-west-burning-shores"
+  },
+  {
+    "name": "Signalis",
+    "category": "Indie، Adventure، Action",
+    "rating": 4.35,
+    "released": "2022-10-27",
+    "image": "https://media.rawg.io/media/games/480/480295ba922318bb052d169174ec88aa.jpg",
+    "description": "",
+    "version": "غير متوفر",
+    "size": "غير متوفر",
+    "url": "",
+    "rawg_id": 424978,
+    "slug": "signalis"
   },
   {
     "name": "Chained Echoes",
@@ -2085,6 +2085,19 @@
     "url": "",
     "rawg_id": 484971,
     "slug": "chained-echoes"
+  },
+  {
+    "name": "Resident Evil 7: Biohazard",
+    "category": "Shooter، Adventure، Action",
+    "rating": 4.34,
+    "released": "2017-01-23",
+    "image": "https://media.rawg.io/media/games/cee/cee577e2097a59b77193fe2bce94667d.jpg",
+    "description": "",
+    "version": "غير متوفر",
+    "size": "غير متوفر",
+    "url": "",
+    "rawg_id": 480,
+    "slug": "resident-evil-7-biohazard"
   },
   {
     "name": "The Walking Dead: The Telltale Definitive Series",
@@ -2113,19 +2126,6 @@
     "slug": "detroit-become-human"
   },
   {
-    "name": "Slay the Princess",
-    "category": "Indie، Adventure، RPG، Simulation",
-    "rating": 4.34,
-    "released": "2023-10-23",
-    "image": "https://media.rawg.io/media/games/1fa/1fa542171e580af49fabd094bd232659.jpg",
-    "description": "",
-    "version": "غير متوفر",
-    "size": "غير متوفر",
-    "url": "",
-    "rawg_id": 945034,
-    "slug": "slay-the-princess"
-  },
-  {
     "name": "Star Wars Jedi Knight: Jedi Academy",
     "category": "Shooter، Action",
     "rating": 4.34,
@@ -2139,19 +2139,6 @@
     "slug": "star-wars-jedi-knight-jedi-academy"
   },
   {
-    "name": "Horizon Forbidden West - Burning Shores",
-    "category": "Adventure، Action",
-    "rating": 4.34,
-    "released": "2023-04-19",
-    "image": "https://media.rawg.io/media/games/647/64747512270db10509f04880289d0135.jpg",
-    "description": "",
-    "version": "غير متوفر",
-    "size": "غير متوفر",
-    "url": "",
-    "rawg_id": 891228,
-    "slug": "horizon-forbidden-west-burning-shores"
-  },
-  {
     "name": "Gorogoa",
     "category": "Casual، Indie، Family، Puzzle",
     "rating": 4.34,
@@ -2163,19 +2150,6 @@
     "url": "",
     "rawg_id": 14188,
     "slug": "gorogoa"
-  },
-  {
-    "name": "Persona 5",
-    "category": "Adventure، Action، RPG",
-    "rating": 4.34,
-    "released": "2016-09-15",
-    "image": "https://media.rawg.io/media/games/3ea/3ea0e57ede873970c0f1130e30d88749.jpg",
-    "description": "",
-    "version": "غير متوفر",
-    "size": "غير متوفر",
-    "url": "",
-    "rawg_id": 49,
-    "slug": "persona-5"
   },
   {
     "name": "Neon White",
@@ -2202,6 +2176,19 @@
     "url": "",
     "rawg_id": 52943,
     "slug": "final-fantasy-ix"
+  },
+  {
+    "name": "Persona 5",
+    "category": "Adventure، Action، RPG",
+    "rating": 4.34,
+    "released": "2016-09-15",
+    "image": "https://media.rawg.io/media/games/3ea/3ea0e57ede873970c0f1130e30d88749.jpg",
+    "description": "",
+    "version": "غير متوفر",
+    "size": "غير متوفر",
+    "url": "",
+    "rawg_id": 49,
+    "slug": "persona-5"
   },
   {
     "name": "New Star Manager",
@@ -2256,19 +2243,6 @@
     "slug": "resident-evil-hd-remaster"
   },
   {
-    "name": "Lost Judgment",
-    "category": "Adventure، Action",
-    "rating": 4.33,
-    "released": "2021-09-24",
-    "image": "https://media.rawg.io/media/games/186/1864ee956f171b4c3d5791b82c15df2f.jpg",
-    "description": "",
-    "version": "غير متوفر",
-    "size": "غير متوفر",
-    "url": "",
-    "rawg_id": 600924,
-    "slug": "lost-judgment"
-  },
-  {
     "name": "Return Of The Obra Dinn",
     "category": "Indie، Adventure",
     "rating": 4.33,
@@ -2308,6 +2282,19 @@
     "slug": "pt"
   },
   {
+    "name": "Lost Judgment",
+    "category": "Adventure، Action",
+    "rating": 4.33,
+    "released": "2021-09-24",
+    "image": "https://media.rawg.io/media/games/186/1864ee956f171b4c3d5791b82c15df2f.jpg",
+    "description": "",
+    "version": "غير متوفر",
+    "size": "غير متوفر",
+    "url": "",
+    "rawg_id": 600924,
+    "slug": "lost-judgment"
+  },
+  {
     "name": "Arcade Archives BUBBLE BOBBLE",
     "category": "Arcade",
     "rating": 4.33,
@@ -2332,6 +2319,19 @@
     "url": "",
     "rawg_id": 22036,
     "slug": "yomawari-midnight-shadows"
+  },
+  {
+    "name": "Slay the Princess",
+    "category": "Indie، Adventure، RPG، Simulation",
+    "rating": 4.33,
+    "released": "2023-10-23",
+    "image": "https://media.rawg.io/media/games/1fa/1fa542171e580af49fabd094bd232659.jpg",
+    "description": "",
+    "version": "غير متوفر",
+    "size": "غير متوفر",
+    "url": "",
+    "rawg_id": 945034,
+    "slug": "slay-the-princess"
   },
   {
     "name": "Plants vs. Zombies GOTY Edition",
@@ -2412,19 +2412,6 @@
     "slug": "shadow-of-the-colossus-2018"
   },
   {
-    "name": "Under Night In-Birth Exe:Late[st]",
-    "category": "Action",
-    "rating": 4.32,
-    "released": "2018-02-09",
-    "image": "https://media.rawg.io/media/screenshots/b04/b044028be7f531fc87ea9ca51a6c775b.jpg",
-    "description": "",
-    "version": "غير متوفر",
-    "size": "غير متوفر",
-    "url": "",
-    "rawg_id": 52170,
-    "slug": "under-night-in-birth-exelatest"
-  },
-  {
     "name": "Monster Hunter Rise: Sunbreak",
     "category": "Action، RPG",
     "rating": 4.32,
@@ -2436,19 +2423,6 @@
     "url": "",
     "rawg_id": 669216,
     "slug": "monster-hunter-rise-sunbreak"
-  },
-  {
-    "name": "Dragon Age: Inquisition - Trespasser",
-    "category": "RPG",
-    "rating": 4.32,
-    "released": "2015-09-08",
-    "image": "https://media.rawg.io/media/games/a09/a09c80331539e7d594c2e6cd56786c5e.jpg",
-    "description": "",
-    "version": "غير متوفر",
-    "size": "غير متوفر",
-    "url": "",
-    "rawg_id": 395969,
-    "slug": "dragon-age-inquisition-trespasser"
   },
   {
     "name": "We Were Here Forever",
@@ -2464,6 +2438,32 @@
     "slug": "we-were-here-forever"
   },
   {
+    "name": "Dragon Age: Inquisition - Trespasser",
+    "category": "RPG",
+    "rating": 4.32,
+    "released": "2015-09-08",
+    "image": "https://media.rawg.io/media/games/a09/a09c80331539e7d594c2e6cd56786c5e.jpg",
+    "description": "",
+    "version": "غير متوفر",
+    "size": "غير متوفر",
+    "url": "",
+    "rawg_id": 395969,
+    "slug": "dragon-age-inquisition-trespasser"
+  },
+  {
+    "name": "Under Night In-Birth Exe:Late[st]",
+    "category": "Action",
+    "rating": 4.32,
+    "released": "2018-02-09",
+    "image": "https://media.rawg.io/media/screenshots/b04/b044028be7f531fc87ea9ca51a6c775b.jpg",
+    "description": "",
+    "version": "غير متوفر",
+    "size": "غير متوفر",
+    "url": "",
+    "rawg_id": 52170,
+    "slug": "under-night-in-birth-exelatest"
+  },
+  {
     "name": "Titanfall 2",
     "category": "Shooter، Action",
     "rating": 4.32,
@@ -2475,19 +2475,6 @@
     "url": "",
     "rawg_id": 923,
     "slug": "titanfall-2"
-  },
-  {
-    "name": "Journey",
-    "category": "Family، Indie، Adventure",
-    "rating": 4.32,
-    "released": "2012-03-13",
-    "image": "https://media.rawg.io/media/games/baf/baf9905270314e07e6850cffdb51df41.jpg",
-    "description": "",
-    "version": "غير متوفر",
-    "size": "غير متوفر",
-    "url": "",
-    "rawg_id": 3254,
-    "slug": "journey"
   },
   {
     "name": "Shovel Knight: Treasure Trove",
@@ -2516,6 +2503,19 @@
     "slug": "control-ultimate-edition"
   },
   {
+    "name": "Journey",
+    "category": "Family، Indie، Adventure",
+    "rating": 4.32,
+    "released": "2012-03-13",
+    "image": "https://media.rawg.io/media/games/baf/baf9905270314e07e6850cffdb51df41.jpg",
+    "description": "",
+    "version": "غير متوفر",
+    "size": "غير متوفر",
+    "url": "",
+    "rawg_id": 3254,
+    "slug": "journey"
+  },
+  {
     "name": "Guilty Gear",
     "category": "Fighting",
     "rating": 4.31,
@@ -2542,19 +2542,6 @@
     "slug": "dragon-quest-xi"
   },
   {
-    "name": "Hitman: Blood Money",
-    "category": "Shooter، Action",
-    "rating": 4.31,
-    "released": "2006-05-29",
-    "image": "https://media.rawg.io/media/games/233/233cdc08cce0228f6f35222eca3bff92.jpg",
-    "description": "",
-    "version": "غير متوفر",
-    "size": "غير متوفر",
-    "url": "",
-    "rawg_id": 19569,
-    "slug": "hitman-blood-money"
-  },
-  {
     "name": "Fahrenheit (Indigo Prophecy)",
     "category": "Adventure، Action",
     "rating": 4.31,
@@ -2579,6 +2566,19 @@
     "url": "",
     "rawg_id": 964791,
     "slug": "like-a-dragon-gaiden-the-man-who-erased-his-name"
+  },
+  {
+    "name": "Hitman: Blood Money",
+    "category": "Shooter، Action",
+    "rating": 4.31,
+    "released": "2006-05-29",
+    "image": "https://media.rawg.io/media/games/233/233cdc08cce0228f6f35222eca3bff92.jpg",
+    "description": "",
+    "version": "غير متوفر",
+    "size": "غير متوفر",
+    "url": "",
+    "rawg_id": 19569,
+    "slug": "hitman-blood-money"
   },
   {
     "name": "The Legend of Heroes: Trails of Cold Steel II",
